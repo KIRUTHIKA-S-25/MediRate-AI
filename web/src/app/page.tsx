@@ -328,22 +328,22 @@ export default function OverviewPage() {
       )}
 
       {/* Header Card */}
-      <section className="clinical-card rounded-2xl p-6">
+      <section className="clinical-card overflow-hidden rounded-2xl bg-gradient-to-br from-white via-teal-50/30 to-sky-50/40 p-6 dark:from-[#0E1729] dark:via-[#0D1E35] dark:to-[#0C1D30]">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200/80 bg-teal-50/90 px-2.5 py-0.5 text-[11px] font-medium text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
                 <Sparkles className="h-3 w-3" />
                 {data.data_provenance || "CMS FY2025 IPPS + California & Texas Hospital MRFs"}
               </span>
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span className="rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
                 100% Anonymized Views
               </span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-[#0B1F3A] dark:text-white">
               Executive Overview &amp; Top-DRG Payment Landscape
             </h1>
-            <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+            <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               Normalized commercial <TermTooltip term="MS-DRG" /> rates converted to $/case and benchmarked against{" "}
               <TermTooltip term="Wage Index" label="wage-adjusted" /> hospital peers using{" "}
               <TermTooltip term="MAD Robust Z-Score" label="robust z-scores" /> and CMS baselines.
@@ -353,14 +353,14 @@ export default function OverviewPage() {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
               href="/inspector"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              <FileSearch className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <FileSearch className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
               Test Messy MRF
             </Link>
             <Link
               href="/anomalies"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-teal-600/20 transition hover:from-teal-700 hover:to-cyan-700"
             >
               Explore {formatNumber(kpis.anomalies_flagged)} Leads <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -370,65 +370,75 @@ export default function OverviewPage() {
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="clinical-card rounded-xl p-4">
+        <div className="clinical-card clinical-card-hover rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Hospitals MRF</span>
-            <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+          <p className="mt-2.5 text-2xl font-bold text-[#0B1F3A] tabular-nums dark:text-white">
             {formatNumber(kpis.hospitals_analyzed)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Masked in 20-hospital CA/TX cohort
           </p>
         </div>
 
-        <div className="clinical-card rounded-xl p-4">
+        <div className="clinical-card clinical-card-hover rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>DRG Rows Audited</span>
-            <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+          <p className="mt-2.5 text-2xl font-bold text-[#0B1F3A] tabular-nums dark:text-white">
             {formatNumber(kpis.total_drg_rows)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 tabular-nums dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 tabular-nums dark:text-slate-400">
             {validRatePct.toFixed(1)}% clean &bull; {formatNumber(kpis.quarantined_rows)} unconvertible/quarantined
           </p>
         </div>
 
-        <div className="clinical-card rounded-xl p-4">
+        <div className="clinical-card clinical-card-hover rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Anomalies Flagged</span>
-            <AlertTriangle className="h-4 w-4 text-rose-700 dark:text-rose-400" aria-hidden="true" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+          <p className="mt-2.5 text-2xl font-bold text-[#0B1F3A] tabular-nums dark:text-white">
             {formatNumber(kpis.anomalies_flagged)}
           </p>
-          <p className="mt-1 text-xs font-medium text-rose-700 tabular-nums dark:text-rose-300">
+          <p className="mt-1 text-xs font-medium text-rose-600 tabular-nums dark:text-rose-300">
             {formatNumber(kpis.high_severity_anomalies)} high-confidence leads
           </p>
         </div>
 
-        <div className="clinical-card rounded-xl p-4">
+        <div className="clinical-card clinical-card-hover rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Median % Medicare</span>
-            <TrendingUp className="h-4 w-4 text-amber-700 dark:text-amber-400" aria-hidden="true" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+              <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-blue-700 tabular-nums dark:text-blue-400">
+          <p className="mt-2.5 text-2xl font-bold text-teal-700 tabular-nums dark:text-teal-300">
             {formatPercent(kpis.median_pct_of_medicare)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">vs. 100% CMS IPPS baseline</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">vs. 100% CMS IPPS baseline</p>
         </div>
 
-        <div className="clinical-card rounded-xl p-4">
+        <div className="clinical-card clinical-card-hover rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Confirmed Leads</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-400">
+          <p className="mt-2.5 text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-400">
             {formatNumber(kpis.confirmed_leads)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Auditor-verified dispositions</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Auditor-verified dispositions</p>
         </div>
       </div>
 

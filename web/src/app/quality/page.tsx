@@ -163,7 +163,7 @@ export default function QualityPage() {
         </div>
       </div>
 
-      <section className="clinical-card rounded-2xl border-blue-200/80 bg-blue-50/50 p-4 text-xs text-slate-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-slate-200">
+      <section className="clinical-card rounded-2xl border-teal-200/70 bg-gradient-to-r from-teal-50/60 via-white to-sky-50/50 p-5 text-xs text-slate-700 dark:border-teal-500/25 dark:from-teal-500/10 dark:via-[#0E1729] dark:to-sky-500/10 dark:text-slate-200">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div>
             <p className="font-semibold text-slate-900 dark:text-white">Exact Two-Stage Row Reconciliation</p>

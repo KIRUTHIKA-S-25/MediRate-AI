@@ -89,23 +89,17 @@ export function SidebarNav({
             onClick={onNavigate}
             title={item.tooltip}
             aria-current={active ? "page" : undefined}
-            className={`group relative flex items-start gap-3 rounded-xl border px-3 py-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${
+            className={`group relative flex items-start gap-3 rounded-xl px-3 py-2.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
               active
-                ? "border-blue-600 bg-blue-600 text-white shadow-sm ring-1 ring-blue-500/30"
-                : "border-transparent text-slate-700 hover:border-slate-200 hover:bg-slate-50 dark:text-slate-200 dark:hover:border-slate-800 dark:hover:bg-slate-900"
+                ? "bg-gradient-to-r from-teal-500 to-teal-600 text-white shadow-md shadow-teal-900/35"
+                : "text-slate-200 hover:bg-white/10 hover:text-white"
             }`}
           >
-            {active && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-white"
-              />
-            )}
             <div
               className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
                 active
-                  ? "bg-white/15 text-white"
-                  : "bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-700 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:bg-blue-500/15 dark:group-hover:text-blue-300"
+                  ? "bg-white/20 text-white"
+                  : "bg-white/[0.07] text-teal-300/90 group-hover:bg-teal-500/20 group-hover:text-teal-200"
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
@@ -115,7 +109,7 @@ export function SidebarNav({
               <div className="flex items-center justify-between gap-2">
                 <span
                   className={`truncate text-xs font-semibold ${
-                    active ? "text-white" : "text-slate-900 dark:text-slate-100"
+                    active ? "text-white" : "text-slate-100"
                   }`}
                 >
                   {item.title}
@@ -125,7 +119,7 @@ export function SidebarNav({
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
                       active
                         ? "bg-white/25 text-white"
-                        : "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/20 dark:text-rose-200 dark:border-rose-500/30"
+                        : "bg-rose-500/20 text-rose-200 border border-rose-400/30"
                     }`}
                   >
                     {anomalyCount}
@@ -134,7 +128,7 @@ export function SidebarNav({
               </div>
               <p
                 className={`mt-0.5 truncate text-[11px] ${
-                  active ? "text-blue-50" : "text-slate-600 dark:text-slate-300"
+                  active ? "text-teal-50/95" : "text-slate-400 group-hover:text-slate-200"
                 }`}
               >
                 {item.subtitle}
