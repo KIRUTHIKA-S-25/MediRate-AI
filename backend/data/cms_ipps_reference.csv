@@ -1,0 +1,11 @@
+ms_drg,drg_family,severity_level,severity_rank,description,drg_weight,gmlos,amlos,is_top_drg,fiscal_year,source_note
+064,064-066,MCC,3,Intracranial Hemorrhage or Cerebral Infarction w MCC,1.9302,4.4,5.8,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+065,064-066,CC,2,Intracranial Hemorrhage or Cerebral Infarction w CC or tPA 24 Hrs,1.0315,2.9,3.7,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+066,064-066,no CC/MCC,1,Intracranial Hemorrhage or Cerebral Infarction w/o CC/MCC,0.7086,2.0,2.5,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+291,291-293,MCC,3,Heart Failure and Shock w MCC,1.2695,4.1,5.2,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+292,291-293,CC,2,Heart Failure and Shock w CC,0.8588,3.2,4.0,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+293,291-293,no CC/MCC,1,Heart Failure and Shock w/o CC/MCC,0.6148,2.3,2.8,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+469,469-470,MCC,3,Major Hip and Knee Joint Replacement or Reattachment w MCC,2.8634,3.4,4.4,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+470,469-470,no CC/MCC,1,Major Hip and Knee Joint Replacement or Reattachment w/o MCC,1.8942,1.6,2.0,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+871,871-872,MCC,3,Septicemia or Severe Sepsis w/o MV >96 Hours w MCC,1.9309,5.1,6.5,1,FY2025,Reference value modeled on public CMS IPPS Table 5
+872,871-872,no CC/MCC,1,Septicemia or Severe Sepsis w/o MV >96 Hours w/o MCC,1.0281,3.5,4.3,1,FY2025,Reference value modeled on public CMS IPPS Table 5

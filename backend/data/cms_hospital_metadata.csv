@@ -1,0 +1,17 @@
+hospital_name,anon_id,ccn,state,region,hospital_type,ownership,teaching_status,wage_index,cost_to_charge_ratio,cms_rating
+Bayview Academic Medical Center [DEMO],Hospital 01,050001,CA,West,Acute Care Hospitals,Non-profit,Major Teaching,1.42,0.22,5
+Pacific Coast General Hospital [DEMO],Hospital 02,050002,CA,West,Acute Care Hospitals,Non-profit,Teaching,1.38,0.25,4
+Redwood Valley Regional [DEMO],Hospital 03,050003,CA,West,Acute Care Hospitals,Proprietary,Non-Teaching,1.31,0.20,3
+Sierra Ridge Medical Center [DEMO],Hospital 04,050004,CA,West,Acute Care Hospitals,Non-profit,Non-Teaching,1.26,0.28,4
+Golden Gate Memorial [DEMO],Hospital 05,050005,CA,West,Acute Care Hospitals,Non-profit,Major Teaching,1.45,0.24,4
+Central Coast Community [DEMO],Hospital 06,050006,CA,West,Acute Care Hospitals,Government,Non-Teaching,1.22,0.31,3
+Harbor City Medical [DEMO],Hospital 07,050007,CA,West,Acute Care Hospitals,Proprietary,Non-Teaching,1.34,0.19,3
+Oakwood Teaching Hospital [DEMO],Hospital 08,050008,CA,West,Acute Care Hospitals,Non-profit,Teaching,1.36,0.26,5
+Lone Star University Hospital [DEMO],Hospital 09,450001,TX,South,Acute Care Hospitals,Government,Major Teaching,0.98,0.27,4
+Brazos Regional Medical [DEMO],Hospital 10,450002,TX,South,Acute Care Hospitals,Non-profit,Teaching,0.95,0.24,4
+Mesa Verde Health Center [DEMO],Hospital 11,450003,TX,South,Acute Care Hospitals,Proprietary,Non-Teaching,0.91,0.18,3
+Gulf Plains Memorial [DEMO],Hospital 12,450004,TX,South,Acute Care Hospitals,Non-profit,Non-Teaching,0.96,0.29,4
+Bluebonnet Medical Center [DEMO],Hospital 13,450005,TX,South,Acute Care Hospitals,Proprietary,Non-Teaching,0.93,0.17,2
+Pecan Creek Hospital [DEMO],Hospital 14,450006,TX,South,Acute Care Hospitals,Non-profit,Non-Teaching,0.90,0.30,3
+Austin Metro Academic [DEMO],Hospital 15,450007,TX,South,Acute Care Hospitals,Non-profit,Major Teaching,1.01,0.23,5
+Trinity River General [DEMO],Hospital 16,450008,TX,South,Acute Care Hospitals,Government,Teaching,0.97,0.26,3

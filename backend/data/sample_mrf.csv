@@ -1,0 +1,115 @@
+hospital_name,procedure_code,procedure_name,payer_name,negotiated_rate,billing_class,service_setting,currency,service_date
+City General Hospital [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,142.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,155.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,148.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,139.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,151.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,368.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],99213,Office Outpatient Visit Established,Aetna Demo,134.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],99213,Office Outpatient Visit Established,Aetna Demo,140.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],99213,Office Outpatient Visit Established,Aetna Demo,137.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],99213,Office Outpatient Visit Established,Aetna Demo,131.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],99213,Office Outpatient Visit Established,Aetna Demo,142.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],99213,Office Outpatient Visit Established,Aetna Demo,145.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],99213,Office Outpatient Visit Established,UnitedHealth Demo,146.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],99213,Office Outpatient Visit Established,UnitedHealth Demo,152.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],99213,Office Outpatient Visit Established,UnitedHealth Demo,149.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],99213,Office Outpatient Visit Established,UnitedHealth Demo,144.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],99213,Office Outpatient Visit Established,UnitedHealth Demo,150.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],99213,Office Outpatient Visit Established,UnitedHealth Demo,154.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,1820.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,1940.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,1890.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,1760.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,1910.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,4450.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],70553,MRI Brain with and without Contrast,Aetna Demo,1690.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],70553,MRI Brain with and without Contrast,Aetna Demo,1740.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],70553,MRI Brain with and without Contrast,Aetna Demo,1715.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],70553,MRI Brain with and without Contrast,Aetna Demo,1660.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],70553,MRI Brain with and without Contrast,Aetna Demo,1730.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],70553,MRI Brain with and without Contrast,Aetna Demo,1780.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],70553,MRI Brain with and without Contrast,UnitedHealth Demo,1880.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],70553,MRI Brain with and without Contrast,UnitedHealth Demo,1930.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],70553,MRI Brain with and without Contrast,UnitedHealth Demo,1850.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],70553,MRI Brain with and without Contrast,UnitedHealth Demo,590.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],70553,MRI Brain with and without Contrast,UnitedHealth Demo,1905.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],70553,MRI Brain with and without Contrast,UnitedHealth Demo,1960.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,118.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,126.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,122.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,115.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,124.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,129.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],71046,Chest X-Ray 2 Views,Aetna Demo,109.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],71046,Chest X-Ray 2 Views,Aetna Demo,295.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],71046,Chest X-Ray 2 Views,Aetna Demo,112.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],71046,Chest X-Ray 2 Views,Aetna Demo,106.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],71046,Chest X-Ray 2 Views,Aetna Demo,114.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],71046,Chest X-Ray 2 Views,Aetna Demo,116.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],71046,Chest X-Ray 2 Views,UnitedHealth Demo,121.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],71046,Chest X-Ray 2 Views,UnitedHealth Demo,128.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],71046,Chest X-Ray 2 Views,UnitedHealth Demo,125.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],71046,Chest X-Ray 2 Views,UnitedHealth Demo,119.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],71046,Chest X-Ray 2 Views,UnitedHealth Demo,123.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],71046,Chest X-Ray 2 Views,UnitedHealth Demo,131.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],80053,Comprehensive Metabolic Panel,BlueCross Demo,68.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],80053,Comprehensive Metabolic Panel,BlueCross Demo,74.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],80053,Comprehensive Metabolic Panel,BlueCross Demo,71.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],80053,Comprehensive Metabolic Panel,BlueCross Demo,65.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],80053,Comprehensive Metabolic Panel,BlueCross Demo,72.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],80053,Comprehensive Metabolic Panel,BlueCross Demo,76.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,62.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,66.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,64.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,60.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,67.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,69.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],80053,Comprehensive Metabolic Panel,UnitedHealth Demo,70.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],80053,Comprehensive Metabolic Panel,UnitedHealth Demo,75.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],80053,Comprehensive Metabolic Panel,UnitedHealth Demo,73.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],80053,Comprehensive Metabolic Panel,UnitedHealth Demo,67.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],80053,Comprehensive Metabolic Panel,UnitedHealth Demo,212.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],80053,Comprehensive Metabolic Panel,UnitedHealth Demo,78.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],93000,Electrocardiogram Complete,BlueCross Demo,95.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],93000,Electrocardiogram Complete,BlueCross Demo,102.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],93000,Electrocardiogram Complete,BlueCross Demo,98.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],93000,Electrocardiogram Complete,BlueCross Demo,92.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],93000,Electrocardiogram Complete,BlueCross Demo,100.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],93000,Electrocardiogram Complete,BlueCross Demo,105.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],93000,Electrocardiogram Complete,Aetna Demo,88.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],93000,Electrocardiogram Complete,Aetna Demo,93.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],93000,Electrocardiogram Complete,Aetna Demo,90.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],93000,Electrocardiogram Complete,Aetna Demo,86.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],93000,Electrocardiogram Complete,Aetna Demo,94.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],93000,Electrocardiogram Complete,Aetna Demo,27.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],93000,Electrocardiogram Complete,UnitedHealth Demo,97.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],93000,Electrocardiogram Complete,UnitedHealth Demo,104.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],93000,Electrocardiogram Complete,UnitedHealth Demo,101.00,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],93000,Electrocardiogram Complete,UnitedHealth Demo,94.00,outpatient,hospital_outpatient,USD,2026-01-15
+Summit Medical Group [DEMO],93000,Electrocardiogram Complete,UnitedHealth Demo,99.00,outpatient,hospital_outpatient,USD,2026-01-15
+Northside Memorial [DEMO],93000,Electrocardiogram Complete,UnitedHealth Demo,107.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],27447,Total Knee Arthroplasty,BlueCross Demo,28400.00,inpatient,hospital_inpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],27447,Total Knee Arthroplasty,BlueCross Demo,29600.00,inpatient,hospital_inpatient,USD,2026-01-15
+Valley Health Institute [DEMO],27447,Total Knee Arthroplasty,BlueCross Demo,28900.00,inpatient,hospital_inpatient,USD,2026-01-15
+Harborview Regional [DEMO],27447,Total Knee Arthroplasty,BlueCross Demo,27800.00,inpatient,hospital_inpatient,USD,2026-01-15
+Summit Medical Group [DEMO],27447,Total Knee Arthroplasty,BlueCross Demo,29100.00,inpatient,hospital_inpatient,USD,2026-01-15
+Northside Memorial [DEMO],27447,Total Knee Arthroplasty,BlueCross Demo,30200.00,inpatient,hospital_inpatient,USD,2026-01-15
+City General Hospital [DEMO],27447,Total Knee Arthroplasty,Aetna Demo,26900.00,inpatient,hospital_inpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],27447,Total Knee Arthroplasty,Aetna Demo,27500.00,inpatient,hospital_inpatient,USD,2026-01-15
+Valley Health Institute [DEMO],27447,Total Knee Arthroplasty,Aetna Demo,52800.00,inpatient,hospital_inpatient,USD,2026-01-15
+Harborview Regional [DEMO],27447,Total Knee Arthroplasty,Aetna Demo,26400.00,inpatient,hospital_inpatient,USD,2026-01-15
+Summit Medical Group [DEMO],27447,Total Knee Arthroplasty,Aetna Demo,27200.00,inpatient,hospital_inpatient,USD,2026-01-15
+Northside Memorial [DEMO],27447,Total Knee Arthroplasty,Aetna Demo,27800.00,inpatient,hospital_inpatient,USD,2026-01-15
+City General Hospital [DEMO],27447,Total Knee Arthroplasty,UnitedHealth Demo,28200.00,inpatient,hospital_inpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],27447,Total Knee Arthroplasty,UnitedHealth Demo,29400.00,inpatient,hospital_inpatient,USD,2026-01-15
+Valley Health Institute [DEMO],27447,Total Knee Arthroplasty,UnitedHealth Demo,28700.00,inpatient,hospital_inpatient,USD,2026-01-15
+Harborview Regional [DEMO],27447,Total Knee Arthroplasty,UnitedHealth Demo,28000.00,inpatient,hospital_inpatient,USD,2026-01-15
+Summit Medical Group [DEMO],27447,Total Knee Arthroplasty,UnitedHealth Demo,29000.00,inpatient,hospital_inpatient,USD,2026-01-15
+Northside Memorial [DEMO],27447,Total Knee Arthroplasty,UnitedHealth Demo,29900.00,inpatient,hospital_inpatient,USD,2026-01-15
+City General Hospital [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,142.00,outpatient,hospital_outpatient,USD,2026-01-15
+Metro Care Medical Center [DEMO],70553,MRI Brain with and without Contrast,BlueCross Demo,1940.00,outpatient,hospital_outpatient,USD,2026-01-15
+Valley Health Institute [DEMO],71046,Chest X-Ray 2 Views,BlueCross Demo,,outpatient,hospital_outpatient,USD,2026-01-15
+Harborview Regional [DEMO],80053,Comprehensive Metabolic Panel,Aetna Demo,-15.00,outpatient,hospital_outpatient,USD,2026-01-15
+City General Hospital [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,135.00,outpatient,hospital_outpatient,EUR,2026-01-15
+Metro Care Medical Center [DEMO],99213,Office Outpatient Visit Established,BlueCross Demo,210.00,inpatient,hospital_inpatient,USD,2026-01-15

@@ -1,0 +1,68 @@
+[
+  {
+    "provider_name": "City General Hospital [DEMO]",
+    "cpt_code": "70450",
+    "description": "CT Head without Contrast",
+    "insurer": "BlueCross Demo",
+    "negotiated_price": 620.0,
+    "billing_type": "outpatient",
+    "place_of_service": "hospital_outpatient",
+    "currency_code": "USD",
+    "effective_date": "2026-02-01"
+  },
+  {
+    "provider_name": "Metro Care Medical Center [DEMO]",
+    "cpt_code": "70450",
+    "description": "CT Head without Contrast",
+    "insurer": "BlueCross Demo",
+    "negotiated_price": 655.0,
+    "billing_type": "outpatient",
+    "place_of_service": "hospital_outpatient",
+    "currency_code": "USD",
+    "effective_date": "2026-02-01"
+  },
+  {
+    "provider_name": "Valley Health Institute [DEMO]",
+    "cpt_code": "70450",
+    "description": "CT Head without Contrast",
+    "insurer": "BlueCross Demo",
+    "negotiated_price": 640.0,
+    "billing_type": "outpatient",
+    "place_of_service": "hospital_outpatient",
+    "currency_code": "USD",
+    "effective_date": "2026-02-01"
+  },
+  {
+    "provider_name": "Harborview Regional [DEMO]",
+    "cpt_code": "70450",
+    "description": "CT Head without Contrast",
+    "insurer": "BlueCross Demo",
+    "negotiated_price": 605.0,
+    "billing_type": "outpatient",
+    "place_of_service": "hospital_outpatient",
+    "currency_code": "USD",
+    "effective_date": "2026-02-01"
+  },
+  {
+    "provider_name": "Summit Medical Group [DEMO]",
+    "cpt_code": "70450",
+    "description": "CT Head without Contrast",
+    "insurer": "BlueCross Demo",
+    "negotiated_price": 648.0,
+    "billing_type": "outpatient",
+    "place_of_service": "hospital_outpatient",
+    "currency_code": "USD",
+    "effective_date": "2026-02-01"
+  },
+  {
+    "provider_name": "Northside Memorial [DEMO]",
+    "cpt_code": "70450",
+    "description": "CT Head without Contrast",
+    "insurer": "BlueCross Demo",
+    "negotiated_price": 1790.0,
+    "billing_type": "outpatient",
+    "place_of_service": "hospital_outpatient",
+    "currency_code": "USD",
+    "effective_date": "2026-02-01"
+  }
+]
