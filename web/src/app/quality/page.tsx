@@ -110,51 +110,51 @@ export default function QualityPage() {
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div className="clinical-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Hospitals Scored</span>
-            <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
             {formatNumber(data.totals.hospitals)}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Anonymized CA &amp; TX files</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Anonymized CA &amp; TX files</p>
         </div>
         <div className="clinical-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Total DRG Rows</span>
-            <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
             {formatNumber(data.totals.total_drg_rows)}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Streamed via ijson / CSV</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Streamed via ijson / CSV</p>
         </div>
         <div className="clinical-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Valid Clean Rows</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-emerald-600 tabular-nums dark:text-emerald-400">
+          <p className="mt-2 text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-400">
             {formatNumber(data.totals.valid_rows)}
           </p>
-          <p className="mt-1 text-xs text-slate-500 tabular-nums">{cleanPct.toFixed(1)}% passed schema gate</p>
+          <p className="mt-1 text-xs text-slate-600 tabular-nums dark:text-slate-400">{cleanPct.toFixed(1)}% passed schema gate</p>
         </div>
         <div className="clinical-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
             <span>Quarantined / Unconv.</span>
-            <ShieldAlert className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+            <ShieldAlert className="h-4 w-4 text-slate-600 dark:text-slate-400" aria-hidden="true" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-700 tabular-nums dark:text-slate-300">
             {formatNumber(data.totals.quarantined_rows)}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Routed to mrf_quarantine</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Routed to mrf_quarantine</p>
         </div>
       </div>
 
       <div className="clinical-card overflow-hidden rounded-2xl">
-        <div className="overflow-x-auto">
+        <div className="max-h-[66vh] overflow-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+            <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-slate-700 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3 font-semibold">Hospital ID</th>
                 <th className="px-4 py-3 font-semibold">State</th>

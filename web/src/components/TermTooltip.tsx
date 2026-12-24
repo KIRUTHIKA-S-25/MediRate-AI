@@ -119,7 +119,7 @@ export function TermTooltip({
         aria-label={`Explain ${term}`}
       >
         <span>{label ?? term}</span>
-        <HelpCircle className="h-3 w-3 shrink-0 text-slate-400 dark:text-slate-500" />
+        <HelpCircle className="h-3 w-3 shrink-0 text-slate-600 dark:text-slate-400" aria-hidden="true" />
       </button>
 
       {open && (

@@ -74,6 +74,20 @@ function DrgExplorerContent() {
   const [showAllRows, setShowAllRows] = useState(false);
   const [hoveredDot, setHoveredDot] = useState<DrgExplorerResponse["peer_distribution"][number] | null>(null);
 
+  const spDrg = searchParams.get("drg") || "871";
+  useEffect(() => {
+    setDrg(spDrg);
+  }, [spDrg]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const targetUrl = drg ? `/drg-explorer?drg=${encodeURIComponent(drg)}` : "/drg-explorer";
+      if (`${window.location.pathname}${window.location.search}` !== targetUrl) {
+        window.history.replaceState(null, "", targetUrl);
+      }
+    }
+  }, [drg]);
+
   useEffect(() => {
     fetch(`/api/drg-explorer/${encodeURIComponent(drg)}`)
       .then(async (res) => {
@@ -223,6 +237,7 @@ function DrgExplorerContent() {
 
           <div className="flex flex-wrap items-center gap-2">
             <select
+              aria-label="Select MS-DRG"
               value={drg}
               onChange={(e) => setDrg(e.target.value)}
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"

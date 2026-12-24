@@ -151,33 +151,33 @@ export default function InspectorPage() {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             <div className="clinical-card rounded-xl p-3.5">
-              <p className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">DRG Rows</p>
+              <p className="text-[11px] font-medium uppercase text-slate-600 dark:text-slate-300">DRG Rows</p>
               <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums dark:text-white">
                 {formatNumber(result.drgRowsEvaluated)}
               </p>
             </div>
             <div className="clinical-card rounded-xl p-3.5">
-              <p className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">Ghost Rates</p>
-              <p className="mt-1 text-xl font-bold text-amber-600 tabular-nums dark:text-amber-300">
+              <p className="text-[11px] font-medium uppercase text-slate-600 dark:text-slate-300">Ghost Rates</p>
+              <p className="mt-1 text-xl font-bold text-amber-700 tabular-nums dark:text-amber-300">
                 {formatNumber(result.ghostRateCount)}
               </p>
             </div>
             <div className="clinical-card rounded-xl p-3.5">
-              <p className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] font-medium uppercase text-slate-600 dark:text-slate-300">
                 <TermTooltip term="APR-DRG Mix-Up" label="APR-DRG Mix-Ups" />
               </p>
-              <p className="mt-1 text-xl font-bold text-rose-600 tabular-nums dark:text-rose-300">
+              <p className="mt-1 text-xl font-bold text-rose-700 tabular-nums dark:text-rose-300">
                 {formatNumber(result.aprMixupCount)}
               </p>
             </div>
             <div className="clinical-card rounded-xl p-3.5">
-              <p className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">Other Rejections</p>
-              <p className="mt-1 text-xl font-bold text-slate-600 tabular-nums dark:text-slate-300">
+              <p className="text-[11px] font-medium uppercase text-slate-600 dark:text-slate-300">Other Rejections</p>
+              <p className="mt-1 text-xl font-bold text-slate-700 tabular-nums dark:text-slate-300">
                 {formatNumber(result.missingFieldCount + result.paidIntegrityCount + result.unconvertibleCount)}
               </p>
             </div>
             <div className="clinical-card rounded-xl p-3.5">
-              <p className="text-[11px] font-medium uppercase text-slate-500 dark:text-slate-400">Converted $/Case</p>
+              <p className="text-[11px] font-medium uppercase text-slate-600 dark:text-slate-300">Converted $/Case</p>
               <p className="mt-1 text-xl font-bold text-emerald-600 tabular-nums dark:text-emerald-300">
                 {formatNumber(result.normalizedCount)}
               </p>

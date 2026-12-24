@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useTransition } from "react";
+import React, { useEffect, useMemo, useState, useTransition } from "react";
 import { Sliders, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { TermTooltip } from "@/components/TermTooltip";
 import { EmptyStateCard } from "@/components/UiPrimitives";
@@ -162,6 +162,23 @@ export function SensitivitySandbox({
   const [selectedDrg, setSelectedDrg] = useState<string>(initialDrg);
   const [, startTransition] = useTransition();
 
+  useEffect(() => {
+    setSelectedDrg(initialDrg);
+  }, [initialDrg]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.pathname === "/sandbox") {
+      const next = new URLSearchParams(window.location.search);
+      if (selectedDrg && selectedDrg !== "ALL") next.set("drg", selectedDrg);
+      else next.delete("drg");
+      const qs = next.toString();
+      const targetUrl = qs ? `/sandbox?${qs}` : "/sandbox";
+      if (`${window.location.pathname}${window.location.search}` !== targetUrl) {
+        window.history.replaceState(null, "", targetUrl);
+      }
+    }
+  }, [selectedDrg]);
+
   const drgs = useMemo(
     () => Array.from(new Set(rows.map((r) => r.ms_drg))).sort(),
     [rows]
@@ -220,12 +237,13 @@ export function SensitivitySandbox({
                 : "Normalization Sensitivity & Stability Stress Test"}
             </h2>
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             Each row recalculates wage-adjusted peer <TermTooltip term="MAD Robust Z-Score" label="z-scores" /> live across LOS, CCR, and wage-share grid settings.
           </p>
         </div>
 
         <select
+          aria-label="Filter sandbox sensitivity by MS-DRG"
           value={selectedDrg}
           onChange={(e) => setSelectedDrg(e.target.value)}
           className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
@@ -245,7 +263,7 @@ export function SensitivitySandbox({
           <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             1. Per-Diem <TermTooltip term="GMLOS" /> / <TermTooltip term="AMLOS" />
           </p>
-          <div className="mt-2 grid grid-cols-2 gap-1.5 text-[11px]">
+          <div className="mt-2 grid grid-cols-2 gap-1.5 text-[11px]" role="group" aria-label="Per-diem LOS preset">
             {(
               [
                 ["0.75x_gmlos", "0.75x GMLOS"],
@@ -257,11 +275,12 @@ export function SensitivitySandbox({
               <button
                 key={val}
                 type="button"
+                aria-pressed={losPreset === val}
                 onClick={() => startTransition(() => setLosPreset(val))}
                 className={`rounded-lg border px-2 py-1.5 font-medium transition-colors ${
                   losPreset === val
                     ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 {label}
@@ -275,11 +294,12 @@ export function SensitivitySandbox({
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               2. HCRIS <TermTooltip term="CCR" /> Adjustment
             </span>
-            <span className="font-mono font-semibold text-blue-600 tabular-nums dark:text-blue-400">
+            <span className="font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-400">
               {ccrPctDelta > 0 ? `+${ccrPctDelta}%` : `${ccrPctDelta}%`}
             </span>
           </div>
           <input
+            aria-label="HCRIS cost-to-charge ratio adjustment percentage"
             type="range"
             min={-20}
             max={20}
@@ -288,7 +308,7 @@ export function SensitivitySandbox({
             onChange={(e) => setCcrPctDelta(Number(e.target.value))}
             className="mt-3 w-full"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-slate-500 tabular-nums">
+          <div className="mt-1 flex justify-between text-[10px] text-slate-600 tabular-nums dark:text-slate-400">
             <span>-20%</span>
             <span>Baseline CCR</span>
             <span>+20%</span>
@@ -300,11 +320,12 @@ export function SensitivitySandbox({
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               3. <TermTooltip term="Wage Index" /> Labor Share
             </span>
-            <span className="font-mono font-semibold text-blue-600 tabular-nums dark:text-blue-400">
+            <span className="font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-400">
               {laborSharePct.toFixed(1)}%
             </span>
           </div>
           <input
+            aria-label="CMS wage-index labor share percentage"
             type="range"
             min={50}
             max={80}
@@ -313,7 +334,7 @@ export function SensitivitySandbox({
             onChange={(e) => setLaborSharePct(Number(e.target.value))}
             className="mt-3 w-full"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-slate-500 tabular-nums">
+          <div className="mt-1 flex justify-between text-[10px] text-slate-600 tabular-nums dark:text-slate-400">
             <span>50%</span>
             <span>67.6% CMS</span>
             <span>80%</span>
@@ -323,23 +344,23 @@ export function SensitivitySandbox({
 
       {/* Stability KPI Strip */}
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-semibold text-rose-700 tabular-nums dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200">
-          <ShieldAlert className="h-3.5 w-3.5" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-semibold text-rose-800 tabular-nums dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200">
+          <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
           Assumption-Proof Leads: {proofCount}
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-semibold text-amber-800 tabular-nums dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200">
           Assumption-Sensitive: {sensitiveCount}
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 tabular-nums dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
-          <CheckCircle2 className="h-3.5 w-3.5" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-semibold text-emerald-800 tabular-nums dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           Stable Normal Peers: {activeResults.length - proofCount - sensitiveCount}
         </span>
       </div>
 
       {/* Recalculated Table */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <div className="max-h-[58vh] overflow-auto rounded-xl border border-slate-200 dark:border-slate-800">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
+          <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-slate-700 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-300">
             <tr>
               <th className="px-3 py-2 font-semibold">Hospital</th>
               <th className="px-3 py-2 font-semibold">DRG</th>
@@ -357,9 +378,9 @@ export function SensitivitySandbox({
               const riskTier = absZ >= 5 ? "High" : absZ >= 3.5 || item.simFlagged ? "Medium" : "Watch";
               const riskClass =
                 riskTier === "High"
-                  ? "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300"
+                  ? "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200"
                   : riskTier === "Medium"
-                  ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300"
+                  ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200"
                   : "border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300";
 
               return (
@@ -367,12 +388,14 @@ export function SensitivitySandbox({
                   <td className="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white">
                     {item.row.hospital_anon_id}
                   </td>
-                  <td className="px-3 py-2 font-mono font-semibold text-blue-600 dark:text-blue-400">
+                  <td className="px-3 py-2 font-mono font-semibold text-blue-700 dark:text-blue-400">
                     DRG {item.row.ms_drg}
                   </td>
                   <td className="px-3 py-2 text-slate-700 dark:text-slate-300">
                     {item.row.payer_name}{" "}
-                    <span className="font-mono text-[10px] text-slate-500">({item.row.conversion_method})</span>
+                    <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                      ({item.row.conversion_method})
+                    </span>
                   </td>
                   <td className="px-3 py-2 text-right font-semibold tabular-nums text-slate-900 dark:text-white">
                     {formatCurrency(item.simDollars)}
@@ -380,7 +403,7 @@ export function SensitivitySandbox({
                   <td className="px-3 py-2 text-right tabular-nums text-slate-700 dark:text-slate-200">
                     {formatCurrency(item.simWageAdj)}
                   </td>
-                  <td className="px-3 py-2 text-right tabular-nums text-slate-500 dark:text-slate-400">
+                  <td className="px-3 py-2 text-right tabular-nums text-slate-600 dark:text-slate-300">
                     {formatCurrency(item.peerMedian)}
                   </td>
                   <td className="px-3 py-2 text-center whitespace-nowrap">

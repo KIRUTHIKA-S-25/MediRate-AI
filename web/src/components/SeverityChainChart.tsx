@@ -149,16 +149,17 @@ export const SeverityChainChart = React.memo(function SeverityChainChart({ rows 
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select MS-DRG clinical severity family">
           {FAMILIES.map((fam) => (
             <button
               key={fam.id}
               type="button"
+              aria-pressed={familyId === fam.id}
               onClick={() => setFamilyId(fam.id)}
               className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                 familyId === fam.id
                   ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                  : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               {fam.label}

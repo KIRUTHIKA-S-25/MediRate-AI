@@ -24,6 +24,7 @@ interface AnomaliesResponse {
   pagination: { total: number; page: number; page_size: number; total_pages: number };
   facets: {
     drgs: string[];
+    hospitals?: string[];
     peer_groups: string[];
     anomaly_types: string[];
     conversion_methods: string[];
@@ -83,14 +84,18 @@ const INVESTIGATION_PRESETS: PresetConfig[] = [
 function AnomaliesContent() {
   const searchParams = useSearchParams();
   const [drg, setDrg] = useState(searchParams.get("drg") || "");
+  const [hospital, setHospital] = useState(searchParams.get("hospital") || "");
   const [peerGroup, setPeerGroup] = useState(searchParams.get("peer_group") || "");
   const [anomalyType, setAnomalyType] = useState(searchParams.get("anomaly_type") || "");
   const [convMethod, setConvMethod] = useState(searchParams.get("conversion_method") || "");
-  const [reviewStatus, setReviewStatus] = useState("");
-  const [minSeverity, setMinSeverity] = useState(0);
-  const [minStability, setMinStability] = useState<number | undefined>(undefined);
-  const [activePreset, setActivePreset] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+  const [reviewStatus, setReviewStatus] = useState(searchParams.get("review_status") || "");
+  const [minSeverity, setMinSeverity] = useState(() => Number(searchParams.get("min_severity")) || 0);
+  const [minStability, setMinStability] = useState<number | undefined>(() => {
+    const raw = searchParams.get("min_stability");
+    return raw ? Number(raw) : undefined;
+  });
+  const [activePreset, setActivePreset] = useState<string | null>(searchParams.get("preset") || null);
+  const [page, setPage] = useState(() => Math.max(1, Number(searchParams.get("page")) || 1));
   const autoOpen = searchParams.get("auto_open") === "1";
   const [didAutoOpen, setDidAutoOpen] = useState(false);
 
@@ -99,10 +104,46 @@ function AnomaliesContent() {
   const [drawerAnomaly, setDrawerAnomaly] = useState<DossierAnomaly | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const spString = searchParams.toString();
+  useEffect(() => {
+    const sp = new URLSearchParams(spString);
+    setDrg(sp.get("drg") || "");
+    setHospital(sp.get("hospital") || "");
+    setPeerGroup(sp.get("peer_group") || "");
+    setAnomalyType(sp.get("anomaly_type") || "");
+    setConvMethod(sp.get("conversion_method") || "");
+    setReviewStatus(sp.get("review_status") || "");
+    setMinSeverity(Number(sp.get("min_severity")) || 0);
+    const stab = sp.get("min_stability");
+    setMinStability(stab ? Number(stab) : undefined);
+    setActivePreset(sp.get("preset") || null);
+    setPage(Math.max(1, Number(sp.get("page")) || 1));
+  }, [spString]);
+
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (drg) next.set("drg", drg);
+    if (hospital) next.set("hospital", hospital);
+    if (peerGroup) next.set("peer_group", peerGroup);
+    if (anomalyType) next.set("anomaly_type", anomalyType);
+    if (convMethod) next.set("conversion_method", convMethod);
+    if (reviewStatus) next.set("review_status", reviewStatus);
+    if (minSeverity > 0) next.set("min_severity", String(minSeverity));
+    if (minStability !== undefined) next.set("min_stability", String(minStability));
+    if (activePreset) next.set("preset", activePreset);
+    if (page > 1) next.set("page", String(page));
+    const qs = next.toString();
+    const targetUrl = qs ? `/anomalies?${qs}` : "/anomalies";
+    if (typeof window !== "undefined" && `${window.location.pathname}${window.location.search}` !== targetUrl) {
+      window.history.replaceState(null, "", targetUrl);
+    }
+  }, [drg, hospital, peerGroup, anomalyType, convMethod, reviewStatus, minSeverity, minStability, activePreset, page]);
+
   const loadAnomalies = useCallback(async () => {
     setLoading(true);
     const params = new URLSearchParams();
     if (drg) params.set("drg", drg);
+    if (hospital) params.set("hospital", hospital);
     if (peerGroup) params.set("peer_group", peerGroup);
     if (anomalyType) params.set("anomaly_type", anomalyType);
     if (convMethod) params.set("conversion_method", convMethod);
@@ -132,7 +173,7 @@ function AnomaliesContent() {
     } finally {
       setLoading(false);
     }
-  }, [drg, peerGroup, anomalyType, convMethod, reviewStatus, minSeverity, minStability, page, autoOpen, didAutoOpen]);
+  }, [drg, hospital, peerGroup, anomalyType, convMethod, reviewStatus, minSeverity, minStability, page, autoOpen, didAutoOpen]);
 
   useEffect(() => {
     loadAnomalies();
@@ -145,6 +186,7 @@ function AnomaliesContent() {
     }
     setActivePreset(preset.id);
     setDrg(preset.apply.drg);
+    setHospital("");
     setAnomalyType(preset.apply.anomalyType);
     setMinSeverity(preset.apply.minSeverity);
     setMinStability(preset.apply.minStability);
@@ -155,11 +197,12 @@ function AnomaliesContent() {
   };
 
   const hasFilters = Boolean(
-    drg || peerGroup || anomalyType || convMethod || reviewStatus || minSeverity > 0 || minStability !== undefined
+    drg || hospital || peerGroup || anomalyType || convMethod || reviewStatus || minSeverity > 0 || minStability !== undefined
   );
   const resetFilters = () => {
     setActivePreset(null);
     setDrg("");
+    setHospital("");
     setPeerGroup("");
     setAnomalyType("");
     setConvMethod("");
@@ -221,11 +264,12 @@ function AnomaliesContent() {
                 <button
                   key={preset.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => applyPreset(preset)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                     isSelected
                       ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50/60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50/60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   }`}
                 >
                   {preset.label}
@@ -242,8 +286,9 @@ function AnomaliesContent() {
       </section>
 
       {/* Granular Filter Bar */}
-      <div className="clinical-card grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="clinical-card grid grid-cols-1 gap-2.5 rounded-2xl p-4 sm:grid-cols-2 lg:grid-cols-7">
         <select
+          aria-label="Filter by MS-DRG"
           value={drg.includes(",") ? "" : drg}
           onChange={(e) => {
             setActivePreset(null);
@@ -261,6 +306,25 @@ function AnomaliesContent() {
         </select>
 
         <select
+          aria-label="Filter by Anonymized Hospital"
+          value={hospital}
+          onChange={(e) => {
+            setActivePreset(null);
+            setHospital(e.target.value);
+            setPage(1);
+          }}
+          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        >
+          <option value="">All Hospitals</option>
+          {(data?.facets.hospitals ?? []).map((h) => (
+            <option key={h} value={h}>
+              {h}
+            </option>
+          ))}
+        </select>
+
+        <select
+          aria-label="Filter by Peer Group"
           value={peerGroup}
           onChange={(e) => {
             setActivePreset(null);
@@ -278,6 +342,7 @@ function AnomaliesContent() {
         </select>
 
         <select
+          aria-label="Filter by Anomaly Signal Type"
           value={anomalyType.includes(",") ? "" : anomalyType}
           onChange={(e) => {
             setActivePreset(null);
@@ -295,6 +360,7 @@ function AnomaliesContent() {
         </select>
 
         <select
+          aria-label="Filter by Normalization Method"
           value={convMethod}
           onChange={(e) => {
             setActivePreset(null);
@@ -312,6 +378,7 @@ function AnomaliesContent() {
         </select>
 
         <select
+          aria-label="Filter by Triage Disposition"
           value={reviewStatus}
           onChange={(e) => {
             setReviewStatus(e.target.value);
@@ -328,8 +395,12 @@ function AnomaliesContent() {
         </select>
 
         <div className="flex items-center gap-2">
-          <label className="text-xs font-medium text-slate-600 dark:text-slate-400">Min Sev:</label>
+          <label htmlFor="min-sev-input" className="shrink-0 text-xs font-medium text-slate-700 dark:text-slate-300">
+            Min Sev:
+          </label>
           <input
+            id="min-sev-input"
+            aria-label="Minimum severity score"
             type="number"
             min={0}
             max={100}
@@ -379,22 +450,22 @@ function AnomaliesContent() {
           )}
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="max-h-[68vh] overflow-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+            <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-slate-700 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-300">
               <tr>
-                <th className="px-4 py-2.5 font-semibold">Hospital</th>
-                <th className="px-4 py-2.5 font-semibold">
+                <th className="px-2.5 py-2.5 font-semibold">Hospital</th>
+                <th className="px-2.5 py-2.5 font-semibold">
                   <TermTooltip term="MS-DRG" />
                 </th>
-                <th className="px-4 py-2.5 font-semibold">Payer</th>
-                <th className="px-4 py-2.5 font-semibold">Signal / Method</th>
-                <th className="px-4 py-2.5 text-right font-semibold">$/Case</th>
-                <th className="px-4 py-2.5 text-right font-semibold">% Medicare</th>
-                <th className="px-4 py-2.5 text-center font-semibold">Risk Tier</th>
-                <th className="px-4 py-2.5 text-center font-semibold">Stability Check</th>
-                <th className="px-4 py-2.5 font-semibold">Disposition</th>
-                <th className="px-4 py-2.5 text-right font-semibold">Dossier</th>
+                <th className="px-2.5 py-2.5 font-semibold">Payer</th>
+                <th className="px-2.5 py-2.5 font-semibold">Signal / Method</th>
+                <th className="px-2.5 py-2.5 text-right font-semibold">$/Case</th>
+                <th className="px-2.5 py-2.5 text-right font-semibold">% MCR</th>
+                <th className="px-2.5 py-2.5 text-center font-semibold">Risk</th>
+                <th className="px-2.5 py-2.5 text-center font-semibold">Stability</th>
+                <th className="px-2.5 py-2.5 font-semibold">Status</th>
+                <th className="px-2.5 py-2.5 text-right font-semibold">Dossier</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -426,34 +497,51 @@ function AnomaliesContent() {
                   return (
                     <tr
                       key={item.id}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`Inspect audit dossier for ${item.hospital_anon_id} DRG ${item.ms_drg} ${item.payer_name || ""}`}
                       onClick={() => setDrawerAnomaly(item)}
-                      className="cursor-pointer transition-colors hover:bg-blue-50/40 dark:hover:bg-slate-800/50"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setDrawerAnomaly(item);
+                        }
+                      }}
+                      className="cursor-pointer transition-colors hover:bg-blue-50/50 focus-visible:bg-blue-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 dark:hover:bg-slate-800/50 dark:focus-visible:bg-slate-800/60"
                     >
-                      <td className="px-4 py-2.5 font-mono font-semibold text-slate-900 whitespace-nowrap dark:text-white">
+                      <td className="px-2.5 py-2.5 font-mono font-semibold text-slate-900 whitespace-nowrap dark:text-white">
                         {item.hospital_anon_id}
                       </td>
-                      <td className="px-4 py-2.5 font-mono font-semibold text-blue-600 whitespace-nowrap dark:text-blue-400">
+                      <td className="px-2.5 py-2.5 font-mono font-semibold text-blue-700 whitespace-nowrap dark:text-blue-400">
                         DRG {item.ms_drg}
                       </td>
-                      <td className="px-4 py-2.5 text-slate-700 dark:text-slate-300">{item.payer_name}</td>
-                      <td className="px-4 py-2.5">
-                        <span className="block font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200">
+                      <td
+                        className="max-w-[115px] truncate px-2.5 py-2.5 text-slate-700 dark:text-slate-300"
+                        title={item.payer_name || ""}
+                      >
+                        {item.payer_name}
+                      </td>
+                      <td className="max-w-[165px] px-2.5 py-2.5">
+                        <span
+                          className="block truncate font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200"
+                          title={item.anomaly_type}
+                        >
                           {item.anomaly_type}
                         </span>
-                        <span className="block font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        <span className="block truncate font-mono text-[10px] text-slate-600 dark:text-slate-300">
                           {item.math_trace.conversion_method || "CASE_RATE"}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-right font-semibold tabular-nums text-slate-900 dark:text-white">
+                      <td className="px-2.5 py-2.5 text-right font-semibold tabular-nums text-slate-900 whitespace-nowrap dark:text-white">
                         {formatCurrency(item.math_trace.normalized_dollars_per_case)}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-slate-700 dark:text-slate-300">
+                      <td className="px-2.5 py-2.5 text-right font-medium tabular-nums text-slate-700 whitespace-nowrap dark:text-slate-300">
                         {formatPercent(item.math_trace.pct_of_medicare)}
                       </td>
-                      <td className="px-4 py-2.5 text-center whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-center whitespace-nowrap">
                         <span
                           title={statsHover}
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${severityBadgeClass(
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${severityBadgeClass(
                             item.severity_score
                           )}`}
                         >
@@ -463,30 +551,30 @@ function AnomaliesContent() {
                                 ? "bg-rose-600"
                                 : item.severity_score >= 45
                                 ? "bg-amber-600"
-                                : "bg-slate-500"
+                                : "bg-slate-600"
                             }`}
                           />
                           {severityTierLabel(item.severity_score)}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-center whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-center whitespace-nowrap">
                         <span
                           title={stability.detail}
                           className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
                             stability.isStable
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
-                              : "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
+                              ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200"
+                              : "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200"
                           }`}
                         >
                           {stability.isStable ? (
-                            <CheckCircle2 className="h-3 w-3" />
+                            <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                           ) : (
-                            <ShieldAlert className="h-3 w-3" />
+                            <ShieldAlert className="h-3 w-3 shrink-0" aria-hidden="true" />
                           )}
                           {stability.label}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 whitespace-nowrap">
                         <span
                           className={`inline-block rounded-md border px-2 py-0.5 text-[10px] font-semibold ${reviewStatusBadgeClass(
                             item.review_status
@@ -495,9 +583,9 @@ function AnomaliesContent() {
                           {reviewStatusLabel(item.review_status)}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-right whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
-                          <FileText className="h-3 w-3" /> Inspect
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-200">
+                          <FileText className="h-3 w-3" aria-hidden="true" /> View
                         </span>
                       </td>
                     </tr>

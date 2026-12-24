@@ -109,7 +109,7 @@ export const RealityGapChart = React.memo(function RealityGapChart({ rows }: { r
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 text-xs">
+        <div className="flex flex-wrap gap-1.5 text-xs" role="group" aria-label="Filter 2026 reality quadrants">
           {(
             [
               ["all", `All (${points.length})`],
@@ -121,11 +121,12 @@ export const RealityGapChart = React.memo(function RealityGapChart({ rows }: { r
             <button
               key={q}
               type="button"
+              aria-pressed={quadrant === q}
               onClick={() => setQuadrant(q)}
               className={`rounded-lg border px-2.5 py-1 font-medium tabular-nums transition-colors ${
                 quadrant === q
                   ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                  : "border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                  : "border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               {label}

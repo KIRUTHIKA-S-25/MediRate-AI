@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Download, FileText, Printer, X, CheckCircle2, ArrowRight } from "lucide-react";
 import {
   COMPLIANCE_BANNER_TEXT,
@@ -170,14 +170,27 @@ export function AuditDossierDrawer({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (anomaly) {
       setStatus(anomaly.review_status);
       setNote(anomaly.auditor_note ?? "");
       setFeedback(null);
+      closeBtnRef.current?.focus();
     }
   }, [anomaly]);
+
+  useEffect(() => {
+    if (!anomaly) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [anomaly, onClose]);
 
   const hypotheses = useMemo(() => (anomaly ? buildRankedHypotheses(anomaly) : []), [anomaly]);
 
@@ -278,20 +291,31 @@ export function AuditDossierDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/45 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-2xl flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0B1120]">
+    <div
+      className="animate-backdrop-in fixed inset-0 z-50 flex justify-end bg-slate-900/45 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dossier-drawer-title"
+      onClick={onClose}
+    >
+      <div
+        className="animate-drawer-in flex h-full w-full max-w-2xl flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0B1120]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-mono font-semibold text-blue-600 dark:text-blue-400">{anomaly.hospital_anon_id}</span>
-              <span className="text-slate-400">&bull;</span>
+              <span className="font-mono font-semibold text-blue-700 dark:text-blue-400">{anomaly.hospital_anon_id}</span>
+              <span className="text-slate-500">&bull;</span>
               <span className="font-mono text-slate-800 dark:text-slate-200">DRG {anomaly.ms_drg}</span>
-              <span className="text-slate-400">&bull;</span>
-              <span className="text-slate-600 dark:text-slate-300">{anomaly.payer_name}</span>
+              <span className="text-slate-500">&bull;</span>
+              <span className="text-slate-700 dark:text-slate-300">{anomaly.payer_name}</span>
             </div>
-            <h2 className="mt-1 text-base font-bold text-slate-900 dark:text-white">{anomaly.anomaly_type}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{anomaly.drg_description}</p>
+            <h2 id="dossier-drawer-title" className="mt-1 text-base font-bold text-slate-900 dark:text-white">
+              {anomaly.anomaly_type}
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300">{anomaly.drg_description}</p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -303,12 +327,14 @@ export function AuditDossierDrawer({
               {severityTierLabel(anomaly.severity_score)} ({anomaly.severity_score.toFixed(1)})
             </span>
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-              aria-label="Close dossier"
+              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+              aria-label="Close audit dossier drawer (Escape)"
+              title="Close (Esc)"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
