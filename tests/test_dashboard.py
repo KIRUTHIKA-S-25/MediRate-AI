@@ -182,6 +182,7 @@ def test_streamlit_app_renders_cleanly_via_apptest() -> None:
     """Smoke-test src/dashboard/app.py using Streamlit AppTest against initialized DB."""
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file("src/dashboard/app.py", default_timeout=15)
+    app_path = Path(__file__).resolve().parent.parent / "src" / "dashboard" / "app.py"
+    at = AppTest.from_file(str(app_path), default_timeout=15)
     at.run()
     assert not at.exception

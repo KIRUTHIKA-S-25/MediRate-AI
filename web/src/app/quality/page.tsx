@@ -72,6 +72,14 @@ export default function QualityPage() {
 
   const cleanPct =
     data.totals.total_drg_rows > 0 ? (data.totals.valid_rows / data.totals.total_drg_rows) * 100 : 0;
+  const stage1Rejected = Math.max(0, data.totals.total_drg_rows - data.totals.valid_rows);
+  const normalizedRows = data.items.reduce(
+    (sum, item) => sum + Object.values(item.conversion_method_mix).reduce((s, c) => s + c, 0),
+    0
+  );
+  const stage2Unconvertible = Math.max(0, data.totals.valid_rows - normalizedRows);
+  const has2026Allowed = data.items.some((item) => (item.pct_with_2026_allowed ?? 0) > 0);
+  const reconciledSum = normalizedRows + data.totals.quarantined_rows;
 
   return (
     <div className="space-y-6">
@@ -131,25 +139,62 @@ export default function QualityPage() {
         </div>
         <div className="clinical-card rounded-xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
-            <span>Valid Clean Rows</span>
+            <span>Stage 1 Valid Rows</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
           </div>
           <p className="mt-2 text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-400">
             {formatNumber(data.totals.valid_rows)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 tabular-nums dark:text-slate-400">{cleanPct.toFixed(1)}% passed schema gate</p>
+          <p className="mt-1 text-xs text-slate-600 tabular-nums dark:text-slate-400">
+            {cleanPct.toFixed(2)}% schema gate ({formatNumber(stage1Rejected)} rejected)
+          </p>
         </div>
         <div className="clinical-card rounded-xl p-4">
           <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
-            <span>Quarantined / Unconv.</span>
+            <span>Total Quarantined</span>
             <ShieldAlert className="h-4 w-4 text-slate-600 dark:text-slate-400" aria-hidden="true" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-700 tabular-nums dark:text-slate-300">
             {formatNumber(data.totals.quarantined_rows)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Routed to mrf_quarantine</p>
+          <p className="mt-1 text-xs text-slate-600 tabular-nums dark:text-slate-400">
+            {formatNumber(stage1Rejected)} schema + {formatNumber(stage2Unconvertible)} unconv.
+          </p>
         </div>
       </div>
+
+      <section className="clinical-card rounded-2xl border-blue-200/80 bg-blue-50/50 p-4 text-xs text-slate-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-slate-200">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div>
+            <p className="font-semibold text-slate-900 dark:text-white">Exact Two-Stage Row Reconciliation</p>
+            <p className="mt-1 tabular-nums text-slate-600 dark:text-slate-300">
+              {formatNumber(normalizedRows)} normalized <code className="font-mono">$/case</code> +{" "}
+              {formatNumber(data.totals.quarantined_rows)} quarantined ({formatNumber(stage1Rejected)} Stage 1 +{" "}
+              {formatNumber(stage2Unconvertible)} Stage 2) ={" "}
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {formatNumber(reconciledSum)}
+              </span>{" "}
+              / {formatNumber(data.totals.total_drg_rows)} raw DRG rows (zero silent drops).
+            </p>
+          </div>
+          <div>
+            <p className="font-semibold text-slate-900 dark:text-white">Cohort MRF Coverage</p>
+            <p className="mt-1 text-slate-600 dark:text-slate-300">
+              {formatNumber(data.totals.hospitals)} full hospital MRFs parsed end-to-end out of 20 curated CA/TX
+              manifest hospitals (all 20 present in the CMS reference layer; remaining slots deferred for multi-GB /
+              URL / WAF constraints).
+            </p>
+          </div>
+          <div>
+            <p className="font-semibold text-slate-900 dark:text-white">2026 Actual Allowed Amounts</p>
+            <p className="mt-1 text-slate-600 dark:text-slate-300">
+              {has2026Allowed
+                ? "Populated 2026 allowed-amount quantiles are active in this dataset."
+                : "0 real rows populate median/P10/P90 allowed quantiles in the parsed snapshot (blank or count=0 in source files); use Live MRF Inspector or What-If Sandbox to test 2026 workflows."}
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div className="clinical-card overflow-hidden rounded-2xl">
         <div className="max-h-[66vh] overflow-auto">

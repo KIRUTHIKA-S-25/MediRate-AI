@@ -5,8 +5,12 @@
 
 ## 1. Executive Summary
 
-- **Hospitals Analyzed:** 20
-- **Total DRG Rows Ingested:** 98,956 (98,928 valid, 25,129 quarantined)
+- **Hospitals in CMS Reference Cohort:** 20 (6 with end-to-end ingested MRFs; 14 manifest slots pending/deferred — see `docs/SELECTION_RATIONALE.md`)
+- **Total Raw DRG Rows Ingested:** 98,956
+- **Stage 1 Quality Gate (`clean_mrf_drg`):** 98,928 passed (28 rejected for ghost/APR-DRG/missing-field rules)
+- **Stage 2 `$/Case` Normalization (`fact_drg_rates_normalized`):** 73,827 normalized (25,101 unconvertible quarantined)
+- **Total Quarantined (`mrf_quarantine`, Stage 1 + Stage 2):** 25,129 (`73,827 normalized + 25,129 quarantined = 98,956 raw`; zero silent drops)
+- **2026 Actual Allowed Rows Populated:** 0 (parsed public files omit or report `count=0` allowed quantiles; supported in schema, `/sandbox`, and `/inspector`)
 - **Anomalies Flagged:** 487 (15 High severity)
 - **Median Commercial % of Medicare:** 130.6%
 

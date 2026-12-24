@@ -79,8 +79,15 @@ def generate_presentation_outline(
     # Quality & payment mix highlights
     total_ingested = kpis["drg_rows_ingested"]
     total_valid = kpis["valid_rows"]
+    stage1_rejected = kpis["stage1_rejected_rows"]
+    total_normalized = kpis["normalized_rows"]
+    stage2_unconvertible = kpis["stage2_unconvertible_rows"]
     total_quar = kpis["quarantined_rows"]
-    valid_pct = f"{(100.0 * total_valid / total_ingested):.1f}%" if total_ingested > 0 else "N/A"
+    rows_2026 = kpis["rows_with_2026_allowed"]
+    parsed_hosp_count = kpis["hospitals_with_mrf"] or scorecard.height
+    curated_hosp_count = len(manifest_rows) or kpis["hospitals_analyzed"]
+    valid_pct = f"{(100.0 * total_valid / total_ingested):.2f}%" if total_ingested > 0 else "N/A"
+    normalized_pct = f"{(100.0 * total_normalized / total_ingested):.1f}%" if total_ingested > 0 else "N/A"
     mix_summary = (
         ", ".join(
             f"`{r['conversion_method']}`: {r['total']}"
@@ -114,7 +121,12 @@ def generate_presentation_outline(
 - **Deterministic Quarantine Gate (`src/quality/validator.py`):**
   - Zero silent drops: every row in `raw_mrf_drg` routes to either `clean_mrf_drg` or `mrf_quarantine`.
   - Rules enforced: Ghost/sentinel rates (`<= 0`, `$0.01`, `99999`–`999999999`, `1000000`, `% < 1` or `> 200`), `APR_DRG_CONTAMINATION` (`383-4`, 4-digit codes, APR wording disguised as `MS-DRG`), missing payer/rate fields, outpatient setting on DRGs, and 2026 quantile/claim-count integrity (`p10 > median > p90`, `claim_count <= 0`).
-  - **Active DuckDB Telemetry:** `{total_ingested:,}` DRG rows audited (`{total_valid:,}` valid / `{valid_pct}`, `{total_quar:,}` quarantined across `{scorecard.height}` hospital entities and `{ingestion_stats.height}` schema partitions).
+  - **Active DuckDB Telemetry (Exact Row Reconciliation):**
+    - Raw DRG rows ingested (`raw_mrf_drg`): `{total_ingested:,}` across `{parsed_hosp_count}` ingested hospital MRFs (out of `{curated_hosp_count}` curated CA/TX manifest hospitals) and `{ingestion_stats.height}` schema partitions.
+    - Stage 1 — Quality Validation Gate (`clean_mrf_drg`): `{total_valid:,}` passed (`{valid_pct}`), `{stage1_rejected:,}` rejected (ghost rates, APR-DRG mix-ups, missing fields).
+    - Stage 2 — `$/Case` Normalization Gate (`fact_drg_rates_normalized`): `{total_normalized:,}` normalized (`{normalized_pct}`), `{stage2_unconvertible:,}` unconvertible quarantined (e.g., `algorithm`/`other` or `% of charges` lacking gross charge).
+    - Total quarantined (`mrf_quarantine`, Stage 1 + Stage 2): `{total_quar:,}` (`{total_normalized:,} normalized + {total_quar:,} quarantined = {total_ingested:,} raw`; zero silent drops).
+    - **2026 Actual Allowed Coverage:** `{rows_2026:,}` rows with populated `median/p10/p90` allowed quantiles in the active parsed dataset.
 
 ## 3. $/Case Normalization & Peer Benchmarking Methodology
 
@@ -147,6 +159,12 @@ def generate_presentation_outline(
 2. **Severity-Ladder Remediation:** Audit `DRG_SEVERITY_INVERSION` pairs (`MCC` priced below `CC` or `Without CC/MCC`) with hospital managed-care contracting teams to distinguish fee-schedule typos from carve-out logic.
 3. **2026 Claims Reconciliation:** Inspect `PAID_CONTRACTED_DIVERGENCE` and `STOP_LOSS_DISPERSION` (`claim_count >= 11`) leads against actual adjudicated claims to confirm outlier threshold triggers.
 4. **Governance & Privacy Discipline:** Keep all public reporting strictly bound to `v_public_*` anonymized views (`hospital_anon_id` only) and uphold the lead guardrail: *{LEAD_DISCLAIMER}*
+
+### Data Coverage & Known Limitations
+
+- **MRF Cohort Coverage (`{parsed_hosp_count}` Ingested / `{curated_hosp_count}` Curated):** All `{curated_hosp_count}` CA/TX hospitals are loaded in the CMS reference layer (`dim_hospitals` / `dim_medicare_provider_drg`). `{parsed_hosp_count}` full hospital MRFs (`{total_ingested:,}` DRG rows) were parsed end-to-end; remaining manifest slots are deferred due to multi-GB index-deferred files, missing direct URLs, or WAF restrictions.
+- **2026 Actual Allowed Amounts (`{rows_2026:,}` Populated Real Rows):** The ingestion schema, DuckDB views, Next.js `/drg-explorer`, `/sandbox`, and `/inspector` fully support 2026 `median`, `P10`, `P90`, and `claim_count` fields, while the sampled real public files analyzed here publish blank or `count=0` allowed quantiles.
+- **Offline Web Snapshot Sampling:** `web/src/data/public_snapshot.json` exports a prioritized representative subset (up to `4,000` benchmarks, including all `{kpis['anomalies_flagged']}` anomalies) when Postgres (`DATABASE_URL`) is not configured.
 """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(content, encoding="utf-8")

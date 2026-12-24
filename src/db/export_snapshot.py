@@ -170,10 +170,18 @@ def export_public_snapshot(
         c for c in drg_catalog if c.get("is_top_drg") or c["ms_drg"] in referenced_drgs
     ]
 
+    rows_with_2026 = sum(1 for b in benchmarks_all if b.get("median_allowed_2026") is not None)
     snapshot = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "data_provenance": "Real CMS FY2025 IPPS/Impact/Inpatient + Real Public Hospital MRFs (Anonymized)",
         "total_benchmarks_in_db": len(benchmarks_all),
+        "snapshot_coverage": {
+            "curated_hospitals_count": len(hospitals),
+            "parsed_mrf_hospitals_count": len(quality_scorecard),
+            "normalized_rows_in_db": len(benchmarks_all),
+            "benchmarks_exported": len(benchmarks),
+            "rows_with_2026_allowed": rows_with_2026,
+        },
         "hospitals_anon": hospitals,
         "drg_catalog": catalog_filtered,
         "drg_benchmarks": benchmarks,

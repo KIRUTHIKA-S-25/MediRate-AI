@@ -48,7 +48,13 @@ All federal VA/DoD facilities were excluded because `45 CFR Part 180` (CMS Hospi
 | `451397` | Baylor Scott & White Hospital Brenham | Brenham | `TX` | `rural_community` | `csv` / `cms_v2_wide_csv` | Critical Access Hospitals; ownership=Voluntary non-profit - Private; CMS rating=4; verified BSW cms-hpt.txt MRF |
 | `450893` | The Heart Hospital Baylor Denton | Denton | `TX` | `rural_community` | `csv` / `cms_v2_wide_csv` | Acute Care Hospitals; ownership=Government - Hospital District or Authority; CMS rating=5; peer-balanced TX rural_community cohort slot |
 
-> **Privacy Note:** Real hospital names and CCNs are used internally during acquisition and CMS reference joins only. All public-facing DuckDB views (`v_public_*`) expose only `hospital_anon_id` (`HOSP_001`, ...) and peer attributes.
+> **Privacy Note:** Real hospital names and CCNs are used internally during acquisition and CMS reference joins only. All public-facing DuckDB views (`v_public_*`), reports, and the Next.js/Streamlit dashboards expose only `hospital_anon_id` (`HOSP_001`, ...) and peer attributes. **Do not display the unmasked table above in public presentations or slide decks.**
+
+## 2b. Manifest URL & Ingestion Coverage Disclosure
+
+- **Total Curated Manifest Hospitals:** `20` (all `20` populated in the CMS reference layer)
+- **Manifest Rows with Direct Verified MRF URLs:** `8` (`12` peer-balanced / index-deferred slots pending direct URL resolution)
+- **End-to-End Parsed MRFs in Active Public Snapshot:** `6` full hospital MRFs (`3` `cms_v3_2026_json`, `3` `cms_v2_tall_csv`; `98,956` raw DRG rows → `98,928` passed Stage 1 schema gate, `73,827` normalized to `$/case`, `25,129` total quarantined across Stage 1 + Stage 2). See [PRESENTATION_OUTLINE.md](../reports/PRESENTATION_OUTLINE.md) for the exact row reconciliation and 2026 allowed-amount coverage note.
 
 ## 3. Target MS-DRGs & Severity Ladders
 

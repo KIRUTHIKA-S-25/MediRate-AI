@@ -17,7 +17,13 @@ from src.db.schema import get_connection, initialize_database
 
 
 def _query_pl(conn: Any, sql: str, params: list[Any] | None = None) -> pl.DataFrame:
-    arrow_tbl = conn.execute(sql, params or []).arrow()
+    rel = conn.execute(sql, params or [])
+    if hasattr(rel, "to_arrow_table"):
+        arrow_tbl = rel.to_arrow_table()
+    elif hasattr(rel, "fetch_arrow_table"):
+        arrow_tbl = rel.fetch_arrow_table()
+    else:
+        arrow_tbl = rel.arrow()
     return pl.from_arrow(arrow_tbl)
 
 
@@ -34,10 +40,17 @@ def get_executive_kpis(db_path: Path | str | None = None) -> dict[str, Any]:
             SELECT
                 COALESCE(SUM(total_drg_rows), 0),
                 COALESCE(SUM(valid_rows), 0),
-                COALESCE(SUM(quarantined_rows), 0)
+                COALESCE(SUM(quarantined_rows), 0),
+                COALESCE(SUM(rows_with_2026_allowed), 0)
             FROM v_public_data_quality_scorecard
             """
         ).fetchone()
+        normalized_rows = conn.execute(
+            "SELECT COUNT(*) FROM v_public_drg_rates"
+        ).fetchone()[0]
+        parsed_hospitals = conn.execute(
+            "SELECT COUNT(DISTINCT hospital_anon_id) FROM v_public_data_quality_scorecard"
+        ).fetchone()[0]
         anom_row = conn.execute(
             """
             SELECT
@@ -56,11 +69,24 @@ def get_executive_kpis(db_path: Path | str | None = None) -> dict[str, Any]:
     finally:
         conn.close()
 
+    total_ingested = int(score_row[0] or 0)
+    valid_stage1 = int(score_row[1] or 0)
+    total_quarantined = int(score_row[2] or 0)
+    rows_2026 = int(score_row[3] or 0)
+    normalized_count = int(normalized_rows or 0)
+    stage1_rejected = max(0, total_ingested - valid_stage1)
+    stage2_unconvertible = max(0, valid_stage1 - normalized_count)
+
     return {
         "hospitals_analyzed": int(hospitals_analyzed or 0),
-        "drg_rows_ingested": int(score_row[0] or 0),
-        "valid_rows": int(score_row[1] or 0),
-        "quarantined_rows": int(score_row[2] or 0),
+        "hospitals_with_mrf": int(parsed_hospitals or 0),
+        "drg_rows_ingested": total_ingested,
+        "valid_rows": valid_stage1,
+        "stage1_rejected_rows": stage1_rejected,
+        "normalized_rows": normalized_count,
+        "stage2_unconvertible_rows": stage2_unconvertible,
+        "quarantined_rows": total_quarantined,
+        "rows_with_2026_allowed": rows_2026,
         "anomalies_flagged": int(anom_row[0] or 0),
         "high_priority_anomalies": int(anom_row[1] or 0),
         "median_pct_of_medicare": round(float(med_pct_mc), 1) if med_pct_mc is not None else None,
@@ -446,8 +472,12 @@ def export_anonymized_findings(
 
 ## 1. Executive Summary
 
-- **Hospitals Analyzed:** {kpis['hospitals_analyzed']}
-- **Total DRG Rows Ingested:** {kpis['drg_rows_ingested']:,} ({kpis['valid_rows']:,} valid, {kpis['quarantined_rows']:,} quarantined)
+- **Hospitals in CMS Reference Cohort:** {kpis['hospitals_analyzed']} ({kpis['hospitals_with_mrf']} with ingested MRFs)
+- **Total Raw DRG Rows Ingested:** {kpis['drg_rows_ingested']:,}
+- **Stage 1 Quality Gate:** {kpis['valid_rows']:,} passed ({kpis['stage1_rejected_rows']:,} rejected for ghost/APR-DRG/missing-field rules)
+- **Stage 2 `$/Case` Normalization:** {kpis['normalized_rows']:,} normalized ({kpis['stage2_unconvertible_rows']:,} unconvertible quarantined)
+- **Total Quarantined (Stage 1 + Stage 2):** {kpis['quarantined_rows']:,} (`{kpis['normalized_rows']:,} normalized + {kpis['quarantined_rows']:,} quarantined = {kpis['drg_rows_ingested']:,} raw`)
+- **2026 Actual Allowed Rows Populated:** {kpis['rows_with_2026_allowed']:,}
 - **Anomalies Flagged:** {kpis['anomalies_flagged']} ({kpis['high_priority_anomalies']} High severity)
 - **Median Commercial % of Medicare:** {f"{kpis['median_pct_of_medicare']:.1f}%" if kpis['median_pct_of_medicare'] is not None else "N/A"}
 
