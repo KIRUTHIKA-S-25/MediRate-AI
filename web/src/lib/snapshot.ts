@@ -285,6 +285,7 @@ export function getSnapshotOverview() {
 
 export function getSnapshotAnomalies(filters: {
   drg?: string;
+  hospital?: string;
   peer_group?: string;
   anomaly_type?: string;
   conversion_method?: string;
@@ -332,6 +333,7 @@ export function getSnapshotAnomalies(filters: {
     .filter((item) => {
       if (item.severity_score < filters.min_severity) return false;
       if (drgSet && drgSet.size > 0 && !drgSet.has(item.ms_drg)) return false;
+      if (filters.hospital && item.hospital_anon_id !== filters.hospital) return false;
       if (filters.peer_group && item.peer_group !== filters.peer_group) return false;
       if (typeSet && typeSet.size > 0 && !typeSet.has(item.anomaly_type)) return false;
       if (filters.conversion_method && (item.math_trace.conversion_method ?? "") !== filters.conversion_method) {
@@ -353,6 +355,7 @@ export function getSnapshotAnomalies(filters: {
   const items = filtered.slice(offset, offset + filters.page_size);
 
   const drgs = Array.from(new Set(snapshot.anomalies.map((a) => a.ms_drg))).sort();
+  const hospitals = Array.from(new Set(snapshot.anomalies.map((a) => a.hospital_anon_id))).sort();
   const peer_groups = Array.from(
     new Set(snapshot.anomalies.map((a) => a.peer_group).filter((v): v is string => Boolean(v)))
   ).sort();
@@ -375,6 +378,7 @@ export function getSnapshotAnomalies(filters: {
     },
     facets: {
       drgs,
+      hospitals,
       peer_groups,
       anomaly_types,
       conversion_methods,

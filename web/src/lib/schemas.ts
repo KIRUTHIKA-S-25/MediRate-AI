@@ -11,6 +11,7 @@ export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
 
 export const AnomaliesQuerySchema = z.object({
   drg: z.string().trim().max(32).optional(),
+  hospital: z.string().trim().max(32).optional(),
   peer_group: z.string().trim().max(256).optional(),
   anomaly_type: z.string().trim().max(200).optional(),
   conversion_method: z.string().trim().max(64).optional(),

@@ -9,8 +9,9 @@ export const dynamic = "force-dynamic";
 
 const getCachedAnomalyFacets = unstable_cache(
   async () => {
-    const [facetDrgs, facetPeerGroups, facetTypes, facetMethods] = await Promise.all([
+    const [facetDrgs, facetHospitals, facetPeerGroups, facetTypes, facetMethods] = await Promise.all([
       queryRows<{ val: string }>(`SELECT DISTINCT ms_drg AS val FROM anomalies ORDER BY ms_drg`),
+      queryRows<{ val: string }>(`SELECT DISTINCT hospital_anon_id AS val FROM anomalies ORDER BY hospital_anon_id`),
       queryRows<{ val: string }>(
         `SELECT DISTINCT peer_group AS val FROM anomalies WHERE peer_group IS NOT NULL ORDER BY peer_group`
       ),
@@ -21,6 +22,7 @@ const getCachedAnomalyFacets = unstable_cache(
     ]);
     return {
       drgs: facetDrgs.map((r) => r.val),
+      hospitals: facetHospitals.map((r) => r.val),
       peer_groups: facetPeerGroups.map((r) => r.val),
       anomaly_types: facetTypes.map((r) => r.val),
       conversion_methods: facetMethods.map((r) => r.val).filter(Boolean),
@@ -35,6 +37,7 @@ export async function GET(request: NextRequest) {
     const sp = request.nextUrl.searchParams;
     const parsed = AnomaliesQuerySchema.parse({
       drg: sp.get("drg") || undefined,
+      hospital: sp.get("hospital") || undefined,
       peer_group: sp.get("peer_group") || undefined,
       anomaly_type: sp.get("anomaly_type") || undefined,
       conversion_method: sp.get("conversion_method") || undefined,
@@ -67,6 +70,10 @@ export async function GET(request: NextRequest) {
         conditions.push(`a.ms_drg = ANY($${idx++}::text[])`);
         params.push(drgList);
       }
+    }
+    if (parsed.hospital) {
+      conditions.push(`a.hospital_anon_id = $${idx++}`);
+      params.push(parsed.hospital);
     }
     if (parsed.peer_group) {
       conditions.push(`a.peer_group = $${idx++}`);
