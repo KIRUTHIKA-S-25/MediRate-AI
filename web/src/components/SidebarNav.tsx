@@ -7,9 +7,9 @@ import {
   Activity,
   AlertTriangle,
   BarChart3,
-  FileSearch,
   ShieldCheck,
   Sliders,
+  Upload,
 } from "lucide-react";
 
 export interface NavItemConfig {
@@ -24,46 +24,46 @@ export interface NavItemConfig {
 export const SIDEBAR_NAV_ITEMS: NavItemConfig[] = [
   {
     href: "/",
-    title: "Executive Overview",
-    subtitle: "Top DRGs & hospital price map",
-    tooltip: "Compare top inpatient DRGs, signal composition, and CA/TX hospital multiples at a glance.",
+    title: "Dashboard Overview",
+    subtitle: "Top DRGs & key charts",
+    tooltip: "Compare top inpatient DRGs, Medicare % chart, and hospital pricing at a glance.",
     icon: BarChart3,
   },
   {
+    href: "/inspector",
+    title: "Data Upload",
+    subtitle: "Scan CSV or JSON MRFs",
+    tooltip: "Drop a CSV or JSON hospital MRF snippet to watch quality quarantine and normalization live.",
+    icon: Upload,
+  },
+  {
+    href: "/drg-explorer",
+    title: "Price Benchmarking",
+    subtitle: "Peer spreads & severity",
+    tooltip: "Inspect peer rate spreads, clinical severity inversions, and 2026 allowed-amount gaps by DRG.",
+    icon: Activity,
+  },
+  {
     href: "/anomalies",
-    title: "Flagged Leads",
-    subtitle: "Unusual rates & plain-English reasons",
+    title: "Anomaly Detection",
+    subtitle: "Flagged leads & dossiers",
     tooltip: "Review prioritized rate anomalies, open step-by-step math dossiers, and record auditor triage.",
     icon: AlertTriangle,
     showLeadCount: true,
   },
   {
-    href: "/drg-explorer",
-    title: "Severity & 2026 Reality",
-    subtitle: "Inverted tiers & actual paid gaps",
-    tooltip: "Inspect peer rate spreads, clinical severity inversions, and 2026 allowed-amount gaps by DRG.",
-    icon: Activity,
-  },
-  {
     href: "/sandbox",
     title: "What-If Sandbox",
-    subtitle: "Test LOS, CCR & wage assumptions",
+    subtitle: "LOS, CCR & wage tests",
     tooltip: "Adjust length-of-stay, CCR, and labor-share sliders to find assumption-proof leads.",
     icon: Sliders,
   },
   {
     href: "/quality",
-    title: "Data Quality & Traps",
-    subtitle: "Ghost rates & APR-DRG scorecard",
+    title: "Data Quality",
+    subtitle: "Quarantine scorecard",
     tooltip: "Audit per-hospital MRF completeness, quarantined trap rows, and payment method mix.",
     icon: ShieldCheck,
-  },
-  {
-    href: "/inspector",
-    title: "Live MRF Inspector",
-    subtitle: "Scan messy sample files yourself",
-    tooltip: "Drop a CSV or JSON snippet in-browser to watch quality quarantine and normalization live.",
-    icon: FileSearch,
   },
 ];
 

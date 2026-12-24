@@ -452,29 +452,29 @@ function AnomaliesContent() {
 
         <div className="max-h-[68vh] overflow-auto">
           <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-slate-700 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-300">
+            <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 text-[11px] uppercase tracking-wider text-slate-500 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-400">
               <tr>
-                <th className="px-2.5 py-2.5 font-semibold">Hospital</th>
-                <th className="px-2.5 py-2.5 font-semibold">
+                <th className="px-4 py-3 font-semibold">Hospital</th>
+                <th className="px-3.5 py-3 font-semibold">
                   <TermTooltip term="MS-DRG" />
                 </th>
-                <th className="px-2.5 py-2.5 font-semibold">Payer</th>
-                <th className="px-2.5 py-2.5 font-semibold">Signal / Method</th>
-                <th className="px-2.5 py-2.5 text-right font-semibold">$/Case</th>
-                <th className="px-2.5 py-2.5 text-right font-semibold">% MCR</th>
-                <th className="px-2.5 py-2.5 text-center font-semibold">Risk</th>
-                <th className="px-2.5 py-2.5 text-center font-semibold">Stability</th>
-                <th className="px-2.5 py-2.5 font-semibold">Status</th>
-                <th className="px-2.5 py-2.5 text-right font-semibold">Dossier</th>
+                <th className="px-3.5 py-3 font-semibold">Payer</th>
+                <th className="px-3.5 py-3 font-semibold">Signal</th>
+                <th className="px-3.5 py-3 text-right font-semibold">$/Case</th>
+                <th className="px-3.5 py-3 text-right font-semibold">% MCR</th>
+                <th className="px-3.5 py-3 text-center font-semibold">Risk</th>
+                <th className="px-3.5 py-3 text-center font-semibold">Stability</th>
+                <th className="px-3.5 py-3 font-semibold">Status</th>
+                <th className="px-4 py-3 text-right font-semibold">Dossier</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-slate-100/90 dark:divide-slate-800/70">
               {loading && (
                 <tr>
-                  <td colSpan={10} className="p-4 space-y-2">
-                    <SkeletonBox className="h-8 w-full" />
-                    <SkeletonBox className="h-8 w-full" />
-                    <SkeletonBox className="h-8 w-full" />
+                  <td colSpan={10} className="p-5 space-y-2.5">
+                    <SkeletonBox className="h-10 w-full" />
+                    <SkeletonBox className="h-10 w-full" />
+                    <SkeletonBox className="h-10 w-full" />
                   </td>
                 </tr>
               )}
@@ -484,6 +484,16 @@ function AnomaliesContent() {
                     item.sensitivity_stability_score,
                     item.math_trace.conversion_method
                   );
+                  const readableSignal = item.anomaly_type
+                    .replace(/_/g, " ")
+                    .toLowerCase()
+                    .replace(/\b\w/g, (c) => c.toUpperCase())
+                    .replace("Drg ", "DRG ")
+                    .replace("Ml ", "ML ");
+                  const readableMethod = (item.math_trace.conversion_method || "CASE_RATE")
+                    .replace(/_/g, " ")
+                    .toLowerCase()
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
                   const statsHover = [
                     `Composite Score: ${item.severity_score.toFixed(1)}/100`,
                     item.math_trace.peer_robust_z !== null && item.math_trace.peer_robust_z !== undefined
@@ -507,38 +517,40 @@ function AnomaliesContent() {
                           setDrawerAnomaly(item);
                         }
                       }}
-                      className="cursor-pointer transition-colors hover:bg-blue-50/50 focus-visible:bg-blue-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 dark:hover:bg-slate-800/50 dark:focus-visible:bg-slate-800/60"
+                      className="cursor-pointer transition-colors hover:bg-teal-50/45 focus-visible:bg-teal-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600 dark:hover:bg-slate-800/50 dark:focus-visible:bg-slate-800/60"
                     >
-                      <td className="px-2.5 py-2.5 font-mono font-semibold text-slate-900 whitespace-nowrap dark:text-white">
+                      <td className="px-4 py-3.5 font-mono font-semibold text-[#0B1F3A] whitespace-nowrap dark:text-white">
                         {item.hospital_anon_id}
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono font-semibold text-blue-700 whitespace-nowrap dark:text-blue-400">
-                        DRG {item.ms_drg}
+                      <td className="px-3.5 py-3.5 whitespace-nowrap">
+                        <span className="rounded-md bg-teal-50 px-2 py-0.5 font-mono font-semibold text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">
+                          DRG {item.ms_drg}
+                        </span>
                       </td>
                       <td
-                        className="max-w-[115px] truncate px-2.5 py-2.5 text-slate-700 dark:text-slate-300"
+                        className="max-w-[130px] truncate px-3.5 py-3.5 text-slate-700 dark:text-slate-300"
                         title={item.payer_name || ""}
                       >
                         {item.payer_name}
                       </td>
-                      <td className="max-w-[165px] px-2.5 py-2.5">
+                      <td className="max-w-[190px] px-3.5 py-3.5">
                         <span
-                          className="block truncate font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200"
+                          className="block truncate font-semibold text-slate-800 dark:text-slate-100"
                           title={item.anomaly_type}
                         >
-                          {item.anomaly_type}
+                          {readableSignal}
                         </span>
-                        <span className="block truncate font-mono text-[10px] text-slate-600 dark:text-slate-300">
-                          {item.math_trace.conversion_method || "CASE_RATE"}
+                        <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
+                          {readableMethod}
                         </span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-semibold tabular-nums text-slate-900 whitespace-nowrap dark:text-white">
+                      <td className="px-3.5 py-3.5 text-right font-bold tabular-nums text-[#0B1F3A] whitespace-nowrap dark:text-white">
                         {formatCurrency(item.math_trace.normalized_dollars_per_case)}
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-medium tabular-nums text-slate-700 whitespace-nowrap dark:text-slate-300">
+                      <td className="px-3.5 py-3.5 text-right font-semibold tabular-nums text-slate-700 whitespace-nowrap dark:text-slate-300">
                         {formatPercent(item.math_trace.pct_of_medicare)}
                       </td>
-                      <td className="px-2.5 py-2.5 text-center whitespace-nowrap">
+                      <td className="px-3.5 py-3.5 text-center whitespace-nowrap">
                         <span
                           title={statsHover}
                           className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${severityBadgeClass(

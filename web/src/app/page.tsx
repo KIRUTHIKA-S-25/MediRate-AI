@@ -6,18 +6,15 @@ import {
   Activity,
   AlertCircle,
   AlertTriangle,
-  ArrowRight,
   ArrowUpRight,
   Building2,
   CheckCircle2,
-  Compass,
   FileSearch,
   ShieldCheck,
   Sparkles,
   TrendingUp,
-  X,
 } from "lucide-react";
-import { PageGuideBanner } from "@/components/PageGuideBanner";
+import { DrgRateBarChart, MedicarePctBarChart } from "@/components/OverviewCharts";
 import { TermTooltip } from "@/components/TermTooltip";
 import { EmptyStateCard, OverviewSkeleton } from "@/components/UiPrimitives";
 import { formatCurrency, formatNumber, formatPercent, severityBadgeClass } from "@/lib/format";
@@ -134,24 +131,6 @@ export default function OverviewPage() {
   const [error, setError] = useState<string | null>(null);
   const [stateFilter, setStateFilter] = useState<"ALL" | "CA" | "TX">("ALL");
   const [hoveredSignal, setHoveredSignal] = useState<string | null>(null);
-  const [quickStartDismissed, setQuickStartDismissed] = useState(false);
-
-  useEffect(() => {
-    try {
-      setQuickStartDismissed(localStorage.getItem("medirate_quickstart_dismissed") === "1");
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const dismissQuickStart = () => {
-    setQuickStartDismissed(true);
-    try {
-      localStorage.setItem("medirate_quickstart_dismissed", "1");
-    } catch {
-      // ignore
-    }
-  };
 
   useEffect(() => {
     fetch("/api/overview")
@@ -238,7 +217,6 @@ export default function OverviewPage() {
   }
 
   const { kpis, top_drgs } = data;
-  const maxDrgFlags = Math.max(1, ...top_drgs.slice(0, 8).map((d) => d.anomaly_count));
   const validRatePct = kpis.total_drg_rows > 0 ? (kpis.valid_rows / kpis.total_drg_rows) * 100 : 0;
   const highHeatPairs = matrix.hospitals.reduce((acc, h) => {
     return (
@@ -252,83 +230,9 @@ export default function OverviewPage() {
   const topDrgLeader = top_drgs[0];
 
   return (
-    <div className="space-y-6">
-      <PageGuideBanner
-        pageKey="overview"
-        whatThisAnswers="Which inpatient procedures carry the steepest hospital markups over Medicare, and how peer hospitals compare after adjusting for local wages."
-        topAction="Click any DRG code in the table or matrix below to inspect its peer spread and outlier drivers."
-      />
-
-      {/* Dismissible 3-Step Judge Quick-Start Bar */}
-      {!quickStartDismissed && (
-        <section className="clinical-card rounded-2xl p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-            <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                30-Second Judge Quick-Start
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={dismissQuickStart}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-              aria-label="Dismiss Quick-Start bar"
-            >
-              <X className="h-3.5 w-3.5" /> Dismiss
-            </button>
-          </div>
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
-            <Link
-              href="/drg-explorer?drg=871"
-              className="clinical-subcard group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs transition hover:border-blue-300 hover:bg-blue-50/50 dark:hover:border-blue-500/40"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                  Step 1
-                </span>
-                <p className="font-semibold text-slate-900 dark:text-white">
-                  Click a Top DRG (e.g. 871 Sepsis)
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
-            </Link>
-
-            <Link
-              href="/anomalies?drg=177&auto_open=1"
-              className="clinical-subcard group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs transition hover:border-blue-300 hover:bg-blue-50/50 dark:hover:border-blue-500/40"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                  Step 2
-                </span>
-                <p className="font-semibold text-slate-900 dark:text-white">
-                  Open any Flagged Lead&apos;s Audit Dossier
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
-            </Link>
-
-            <Link
-              href="/sandbox?drg=871"
-              className="clinical-subcard group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs transition hover:border-blue-300 hover:bg-blue-50/50 dark:hover:border-blue-500/40"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                  Step 3
-                </span>
-                <p className="font-semibold text-slate-900 dark:text-white">
-                  Stress-test it in What-If Sandbox
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
-            </Link>
-          </div>
-        </section>
-      )}
-
-      {/* Header Card */}
-      <section className="clinical-card overflow-hidden rounded-2xl bg-gradient-to-br from-white via-teal-50/30 to-sky-50/40 p-6 dark:from-[#0E1729] dark:via-[#0D1E35] dark:to-[#0C1D30]">
+    <div className="space-y-7">
+      {/* Clean Hero Header Card */}
+      <section className="clinical-card overflow-hidden rounded-2xl bg-gradient-to-br from-white via-teal-50/35 to-sky-50/45 p-6 dark:from-[#0E1729] dark:via-[#0D1E35] dark:to-[#0C1D30]">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -337,16 +241,15 @@ export default function OverviewPage() {
                 {data.data_provenance || "CMS FY2025 IPPS + California & Texas Hospital MRFs"}
               </span>
               <span className="rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
-                100% Anonymized Views
+                Anonymized Peer Views
               </span>
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#0B1F3A] dark:text-white">
               Executive Overview &amp; Top-DRG Payment Landscape
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Normalized commercial <TermTooltip term="MS-DRG" /> rates converted to $/case and benchmarked against{" "}
-              <TermTooltip term="Wage Index" label="wage-adjusted" /> hospital peers using{" "}
-              <TermTooltip term="MAD Robust Z-Score" label="robust z-scores" /> and CMS baselines.
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Commercial <TermTooltip term="MS-DRG" /> rates normalized to $/case and benchmarked against{" "}
+              <TermTooltip term="Wage Index" label="wage-adjusted" /> peers and Medicare baselines.
             </p>
           </div>
 
@@ -356,7 +259,7 @@ export default function OverviewPage() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <FileSearch className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              Test Messy MRF
+              Data Upload
             </Link>
             <Link
               href="/anomalies"
@@ -442,30 +345,48 @@ export default function OverviewPage() {
         </div>
       </div>
 
-      {/* Signal Breakdown & Spotlight */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <section className="clinical-card rounded-2xl p-5 lg:col-span-5">
+      {/* Primary Visual Charts Row */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <section className="clinical-card rounded-2xl p-6 lg:col-span-8">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold text-[#0B1F3A] dark:text-white">
+                Median % of Medicare by Top MS-DRG
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Commercial negotiated rates normalized to $/case compared against the 100% Medicare baseline.
+              </p>
+            </div>
+            <Link
+              href="/drg-explorer"
+              className="shrink-0 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+            >
+              Benchmark &rarr;
+            </Link>
+          </div>
+          <MedicarePctBarChart data={top_drgs} />
+        </section>
+
+        <section className="clinical-card rounded-2xl p-6 lg:col-span-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-              {kpis.anomalies_flagged > 0
-                ? `${formatNumber(kpis.anomalies_flagged)} Flagged Contracts Across ${top_drgs.length} Top MS-DRGs`
-                : "Detection Signal Composition"}
+            <h2 className="text-sm font-bold text-[#0B1F3A] dark:text-white">
+              Detection Signal Breakdown
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              Each slice shows why contracts triggered audit review across rules &amp; IsolationForest.
+              Share of {formatNumber(kpis.anomalies_flagged)} flagged leads by rule &amp; ML signal.
             </p>
           </div>
 
-          <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row">
-            <div className="relative flex h-36 w-36 shrink-0 items-center justify-center">
-              <svg viewBox="0 0 132 132" className="h-36 w-36 -rotate-90">
+          <div className="mt-5 flex flex-col items-center gap-5">
+            <div className="relative flex h-40 w-40 shrink-0 items-center justify-center">
+              <svg viewBox="0 0 132 132" className="h-40 w-40 -rotate-90">
                 <circle
                   cx="66"
                   cy="66"
                   r={donutSegments.radius}
                   fill="none"
                   className="stroke-slate-100 dark:stroke-slate-800"
-                  strokeWidth="14"
+                  strokeWidth="15"
                 />
                 {donutSegments.segments.map((seg) => {
                   const isActive = hoveredSignal === seg.anomaly_type;
@@ -478,7 +399,7 @@ export default function OverviewPage() {
                       r={donutSegments.radius}
                       fill="none"
                       stroke={seg.color.stroke}
-                      strokeWidth={isActive ? "17" : "14"}
+                      strokeWidth={isActive ? "18" : "15"}
                       strokeOpacity={dimmed ? 0.3 : 1}
                       strokeDasharray={seg.dashArray}
                       strokeDashoffset={seg.dashOffset}
@@ -495,16 +416,16 @@ export default function OverviewPage() {
                   const active = donutSegments.segments.find((s) => s.anomaly_type === hoveredSignal);
                   return active ? (
                     <>
-                      <span className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
+                      <span className="text-lg font-bold text-[#0B1F3A] tabular-nums dark:text-white">
                         {active.pct}%
                       </span>
-                      <span className="max-w-[5rem] truncate text-[10px] font-medium text-blue-600 dark:text-blue-400">
+                      <span className="text-[10px] font-medium text-teal-700 dark:text-teal-400">
                         {formatNumber(active.count)} flags
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="text-xl font-bold text-slate-900 tabular-nums dark:text-white">
+                      <span className="text-2xl font-bold text-[#0B1F3A] tabular-nums dark:text-white">
                         {formatNumber(kpis.anomalies_flagged)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -523,132 +444,111 @@ export default function OverviewPage() {
                   href={`/anomalies?anomaly_type=${encodeURIComponent(seg.anomaly_type)}`}
                   onMouseEnter={() => setHoveredSignal(seg.anomaly_type)}
                   onMouseLeave={() => setHoveredSignal(null)}
-                  className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs transition-all ${
+                  className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs transition-all ${
                     hoveredSignal === seg.anomaly_type
-                      ? "border-blue-300 bg-blue-50/70 dark:border-blue-500/50 dark:bg-slate-800/80"
-                      : "border-slate-200 bg-slate-50/60 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/50"
+                      ? "border-teal-300 bg-teal-50/70 dark:border-teal-500/50 dark:bg-slate-800/80"
+                      : "border-slate-100 bg-slate-50/70 hover:border-teal-200 dark:border-slate-800 dark:bg-slate-900/50"
                   }`}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex min-w-0 items-center gap-2">
                     <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${seg.color.dot}`} />
                     <span className="truncate font-medium text-slate-800 dark:text-slate-200">
                       {formatSignalName(seg.anomaly_type)}
                     </span>
                   </div>
-                  <div className="ml-2 flex items-center gap-1.5 shrink-0 tabular-nums">
-                    <span className="font-semibold text-slate-900 dark:text-white">{formatNumber(seg.count)}</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">({seg.pct}%)</span>
-                  </div>
-                </Link>
-              ))}
-              {donutSegments.segments.length === 0 && (
-                <p className="text-xs text-slate-500">No anomaly signals recorded yet.</p>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
-            <p className="mb-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Highest Anomaly Volume MS-DRGs (Click to open Flagged Leads)
-            </p>
-            <div className="space-y-2">
-              {top_drgs.slice(0, 5).map((d) => (
-                <Link
-                  key={d.ms_drg}
-                  href={`/anomalies?drg=${d.ms_drg}`}
-                  className="group flex items-center gap-2.5 text-xs"
-                >
-                  <span className="w-16 font-mono font-semibold text-blue-700 group-hover:underline dark:text-blue-400">
-                    DRG {d.ms_drg}
-                  </span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                    <div
-                      className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
-                      style={{ width: `${Math.max(4, (d.anomaly_count / maxDrgFlags) * 100)}%` }}
-                    />
-                  </div>
-                  <span className="w-16 text-right font-medium text-slate-700 tabular-nums dark:text-slate-300">
-                    {d.anomaly_count} flags
+                  <span className="ml-2 shrink-0 font-semibold tabular-nums text-slate-900 dark:text-white">
+                    {formatNumber(seg.count)} <span className="font-normal text-slate-400">({seg.pct}%)</span>
                   </span>
                 </Link>
               ))}
             </div>
           </div>
         </section>
+      </div>
 
-        {/* High-Priority Spotlight */}
-        <section className="clinical-card rounded-2xl p-5 lg:col-span-7">
-          <div className="flex items-center justify-between">
+      {/* Secondary Row: Commercial Rate Chart + Clean Priority Leads List */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <section className="clinical-card rounded-2xl p-6 lg:col-span-5">
+          <div className="mb-5">
+            <h2 className="text-sm font-bold text-[#0B1F3A] dark:text-white">
+              Median Commercial Rate ($/Case)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              Top MS-DRGs ordered by pricing impact across peers.
+            </p>
+          </div>
+          <DrgRateBarChart data={top_drgs} />
+        </section>
+
+        <section className="clinical-card rounded-2xl p-6 lg:col-span-7">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                High-Priority Investigation Leads
+              <h2 className="text-sm font-bold text-[#0B1F3A] dark:text-white">
+                Top Priority Investigation Leads
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Ranked by composite statistical z-score and ML IsolationForest score.
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Highest composite risk score — click any row to open its full audit dossier.
               </p>
             </div>
             <Link
               href="/anomalies"
-              className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              className="shrink-0 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
             >
-              View full queue &rarr;
+              View all &rarr;
             </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
             {(data.top_leads ?? []).map((lead) => (
               <Link
                 key={lead.id}
                 href={`/anomalies?hospital=${encodeURIComponent(lead.hospital_anon_id)}&drg=${lead.ms_drg}&auto_open=1`}
-                className="clinical-subcard group flex flex-col justify-between rounded-xl p-3.5 transition hover:border-blue-300 hover:bg-blue-50/30 dark:hover:border-blue-500/40"
+                className="group flex flex-wrap items-center justify-between gap-3 rounded-xl px-2 py-3.5 transition hover:bg-teal-50/45 dark:hover:bg-slate-800/40"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-slate-900 dark:text-white">
-                      {lead.hospital_anon_id} {lead.state ? `(${lead.state})` : ""} &bull; DRG {lead.ms_drg}
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-[#0B1F3A] dark:text-white">
+                      {lead.hospital_anon_id}
                     </span>
-                    <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold tabular-nums ${severityBadgeClass(
-                        lead.severity_score
-                      )}`}
-                    >
-                      Score {lead.severity_score.toFixed(0)}
+                    <span className="rounded-md bg-teal-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">
+                      DRG {lead.ms_drg}
+                    </span>
+                    <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                      {lead.payer_name || "Commercial"}
                     </span>
                   </div>
-                  <p className="mt-1 truncate text-[11px] text-slate-600 dark:text-slate-300">
-                    {lead.drg_description}
-                  </p>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                    {lead.explanation_text}
+                  <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                    {formatSignalName(lead.anomaly_type)}
+                    {lead.conversion_method ? ` · ${lead.conversion_method.replace(/_/g, " ").toLowerCase()}` : ""}
                   </p>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2 text-[11px] dark:border-slate-800">
-                  <span className="truncate font-semibold text-blue-700 dark:text-blue-400">
-                    {lead.payer_name || "Commercial"}
-                  </span>
-                  <div className="flex items-center gap-1.5 tabular-nums">
-                    {lead.conversion_method && (
-                      <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-                        {lead.conversion_method}
-                      </span>
-                    )}
+                <div className="flex shrink-0 items-center gap-4 tabular-nums">
+                  <div className="text-right">
+                    <p className="text-xs font-bold text-[#0B1F3A] dark:text-white">
+                      {formatCurrency(lead.normalized_dollars_per_case)}
+                    </p>
                     {lead.pct_of_medicare !== null && (
-                      <span className="font-semibold text-rose-700 dark:text-rose-400">
+                      <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
                         {lead.pct_of_medicare.toFixed(0)}% MCR
-                      </span>
+                      </p>
                     )}
                   </div>
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${severityBadgeClass(
+                      lead.severity_score
+                    )}`}
+                  >
+                    {lead.severity_score.toFixed(0)}
+                  </span>
                 </div>
               </Link>
             ))}
             {(data.top_leads ?? []).length === 0 && (
-              <div className="col-span-2">
-                <EmptyStateCard
-                  title="No spotlight leads available"
-                  description="Populate benchmarks and run anomaly detection to see prioritized leads."
-                />
-              </div>
+              <EmptyStateCard
+                title="No spotlight leads available"
+                description="Populate benchmarks and run anomaly detection to see prioritized leads."
+              />
             )}
           </div>
         </section>
